@@ -99,5 +99,5 @@ All **25 kernel tests** passed on 5.15.0-1120-aws, including the four blocking t
 
 Day 7: the first benchmarks, and a hard look at what the numbers can and can't show.
 
-The code is at [github.com/Naved124/tephra](https://github.com/Naved124/tephra). This post covers
+The code is at [github.com/tephrasec/tephra](https://github.com/tephrasec/tephra). This post covers
 commit `6abe3ed`.
