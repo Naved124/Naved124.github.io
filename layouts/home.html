@@ -1,31 +1,22 @@
 {{ define "main" }}
-<section class="hero" aria-label="introduction">
-  <div class="hero-text">
-    <h1>Security tools, built and then attacked.</h1>
-    <div class="intro">{{ .Content }}</div>
-    <p class="who"><strong>{{ site.Params.author }}</strong>, {{ lower site.Params.jobTitle }}</p>
+<section class="first" aria-label="introduction">
+  <ul class="lines">
+    <li>Security tools, built and then attacked.</li>
+    <li>Every result as measured, <span>misses included.</span></li>
+    <li class="last">Written up as it happens.</li>
+  </ul>
+  <div class="sign">
+    <div><h1>{{ site.Params.author }}</h1>{{ .Content }}</div>
+    <a class="down" href="#notebook">Read the notebook</a>
   </div>
-  {{ with site.Data.hero }}
-  <figure class="record">
-    <figcaption><span>{{ .source }}</span><b class="lvl-{{ .level }}">{{ .rule }} {{ .level }}</b></figcaption>
-    <pre aria-label="an alert record from Tephra">{
-{{- range $i, $f := .fields }}{{ if $i }},{{ end }}
-  <span class="j-k">"{{ index $f 0 }}"</span><span class="j-p">:</span> <span class="j-v">{{ index $f 1 }}</span>
-{{- end }}
-}</pre>
-  </figure>
-  {{ end }}
 </section>
 
-{{ $sections := slice "writeups" "notes" "bugs" }}
-{{ $posts := where site.RegularPages "Section" "in" $sections }}
-<section aria-labelledby="notebook">
-  <div class="sec-head"><h2 id="notebook">Lab notebook</h2><p>Results as measured, misses included. <a href="{{ "notes/" | relURL }}">All entries</a></p></div>
-  {{ partial "post-list.html" (dict "pages" (first 6 $posts)) }}
-</section>
+<div id="notebook">
+{{ partial "notebook-groups.html" (dict "limit" 2) }}
+</div>
 
-<section aria-labelledby="projects">
-  <div class="sec-head"><h2 id="projects">Projects</h2><p>Source on GitHub. <a href="{{ "projects/" | relURL }}">Details</a></p></div>
-  {{ partial "project-table.html" . }}
+<section class="group" aria-labelledby="g-projects">
+  <div class="group-head reveal"><h2 id="g-projects">Projects, <span>with the source on GitHub.</span></h2><p><a href="{{ "projects/" | relURL }}">Details</a></p></div>
+  <div class="reveal">{{ partial "project-table.html" . }}</div>
 </section>
 {{ end }}

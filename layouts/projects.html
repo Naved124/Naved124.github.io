@@ -4,7 +4,7 @@
   {{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
 </header>
 <div class="proj-list">
-{{- range site.Data.projects }}
+{{- range hugo.Data.projects }}
   {{- $series := .series }}
   {{- $posts := where (where site.RegularPages "Section" "notes") "Params.series" $series }}
   <section class="proj">

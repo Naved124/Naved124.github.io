@@ -9,6 +9,8 @@
     <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> <span class="count">{{ len .Pages }}</span></li>
     {{ else }}<li class="empty">No tags yet.</li>{{ end }}
   </ul>
+{{ else if and (eq .Kind "section") (eq .Section "notes") }}
+  {{ partial "notebook-groups.html" (dict "limit" 0) }}
 {{ else }}
   {{ partial "post-list.html" (dict "pages" .Pages) }}
 {{ end }}

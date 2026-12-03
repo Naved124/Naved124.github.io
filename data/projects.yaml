@@ -1,22 +1,37 @@
+# The projects, in order. `series` ties a project to its notebook entries
+# (front matter `series:`); the home page and the notebook show one section
+# per project that has published entries. `line` is that section's heading,
+# read after the name: "Tephra, a kernel threat sensor, built and then attacked."
 - name: Tephra
+  line: a kernel threat sensor, built and then attacked.
   what: Runtime threat detection for Kubernetes nodes, with eBPF in the kernel and an agent in Go.
   lang: Go, C
   state: v0.1.0-rc.1
   repo: https://github.com/tephrasec/tephra
   series: tephra
+- name: Fulgurite
+  line: a decompiler that admits when it's guessing.
+  what: A disassembler and decompiler that attaches a confidence and its evidence to every claim it makes.
+  lang: Rust
+  state: in development
+  repo: https://github.com/Naved124/fulgurite
+  series: fulgurite
 - name: reconforge
+  line: recon to report, without leaving the scope.
   what: Recon to pentest report, with CVE matching checked against versions and a scope guard.
   lang: Python
   state: v0.3
   repo: https://github.com/Naved124/reconforge
   series: reconforge
 - name: sentinel-detections
+  line: KQL rules that have to pass tests to count.
   what: KQL detection rules for Microsoft Sentinel that must pass tests before they count.
   lang: KQL
   state: rules
   repo: https://github.com/Naved124/sentinel-detections
   series: sentinel
 - name: logsift
+  line: logs in, one attacker timeline out.
   what: Rebuilds an attack timeline from web, auth and CloudTrail logs into an incident report.
   lang: Python
   state: tool

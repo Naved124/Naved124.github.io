@@ -1,0 +1,36 @@
+{{- /* The notebook, one section per project (data/projects.yaml, matched by
+   front matter `series`), then any notes with no series, then writeups and
+   bugs. A section with no published entries is left out.
+   Usage: partial "notebook-groups.html" (dict "limit" 2)
+   limit 0 shows every entry; otherwise the newest `limit` and a link to the rest. */ -}}
+{{- $limit := .limit | default 0 }}
+{{- $notes := where site.RegularPages "Section" "notes" }}
+{{- $groups := slice }}
+{{- $seen := slice }}
+{{- range hugo.Data.projects }}{{ if .series }}
+  {{- $seen = $seen | append .series }}
+  {{- $groups = $groups | append (dict "id" .series "name" .name "line" .line "pages" (where $notes "Params.series" .series)) }}
+{{- end }}{{ end }}
+{{- $other := slice }}
+{{- range $notes }}{{ if not (in $seen .Params.series) }}{{ $other = $other | append . }}{{ end }}{{ end }}
+{{- with $other }}{{ $groups = $groups | append (dict "id" "other" "name" "Other notes" "line" "" "pages" .) }}{{ end }}
+{{- with where site.RegularPages "Section" "writeups" }}{{ $groups = $groups | append (dict "id" "writeups" "name" "Writeups" "line" "retired machines, solved and explained." "pages" .) }}{{ end }}
+{{- with where site.RegularPages "Section" "bugs" }}{{ $groups = $groups | append (dict "id" "bugs" "name" "Bugs" "line" "findings that were disclosed or cleared to share." "pages" .) }}{{ end }}
+
+{{- range $groups }}
+{{- $pages := sort .pages "Date" "desc" }}
+{{- if $pages }}
+{{- $n := len $pages }}
+<section class="group" id="{{ .id }}" aria-labelledby="g-{{ .id }}">
+  <div class="group-head reveal">
+    <h2 id="g-{{ .id }}">{{ .name }}{{ with .line }}, <span>{{ . }}</span>{{ end }}</h2>
+    <p>{{ $n }} {{ cond (eq $n 1) "entry" "entries" }}, latest {{ (index $pages 0).Date.Format "2 Jan 2006" }}</p>
+  </div>
+  {{- $show := $pages }}{{ if $limit }}{{ $show = first $limit $pages }}{{ end }}
+  {{ partial "post-list.html" (dict "pages" $show) }}
+  {{- if and $limit (gt $n $limit) }}
+  <p class="more reveal"><a href="{{ "notes/" | relURL }}#{{ .id }}">All {{ $n }} {{ .name }} entries</a></p>
+  {{- end }}
+</section>
+{{- end }}
+{{- end }}
