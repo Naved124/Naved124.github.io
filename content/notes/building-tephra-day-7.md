@@ -11,6 +11,12 @@ tags:
   - detection-engineering
 description: "120 benchmark cells on EC2, four harness bugs found before the real run, a network cost of 22% traced to its root cause, a comparison I withdrew, and three evasions that changed how every fix after it is tested."
 image: images/tephra-day7-card.png
+results_where: "benchmarks, kernel 7.0"
+results:
+  - {s: ok, k: "benchmark cells", v: "120 / 120"}
+  - {s: warn, k: "before", v: "−16.7%, agent 73% CPU"}
+  - {s: ok, k: "after", v: "−2.3%, agent 2% CPU"}
+  - {s: warn, k: "E01, E02, E07", v: "got through"}
 ---
 
 ![What a new connection cost the agent, and what it costs after the fix](/images/tephra-day7-cost.png)

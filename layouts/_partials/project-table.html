@@ -1,0 +1,12 @@
+<table class="projects">
+  <tbody>
+  {{- range site.Data.projects }}
+  <tr>
+    <th scope="row"><a href="{{ .repo }}">{{ .name }}</a></th>
+    <td class="what">{{ .what }}</td>
+    <td class="m">{{ .lang }}</td>
+    <td class="m">{{ .state }}</td>
+  </tr>
+  {{- end }}
+  </tbody>
+</table>

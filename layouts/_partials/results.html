@@ -1,0 +1,7 @@
+{{- /* The results lines of a post (front matter `results`), each marked
+   ok, warn or bad. */ -}}
+<ul class="results">
+  {{- range . }}
+  <li class="r-{{ .s }}"><span class="mk" aria-label="{{ index (dict "ok" "held" "warn" "problem" "bad" "failed") .s }}">{{ index (dict "ok" "✓" "warn" "!" "bad" "✗") .s }}</span><span class="k">{{ .k }}</span><span class="v">{{ .v }}</span></li>
+  {{- end }}
+</ul>

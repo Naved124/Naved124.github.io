@@ -11,6 +11,13 @@ tags:
   - evasion
 description: "A service account token recognised by what it is instead of where it sits, a full re-run on Linux 5.15 that kept its misses, a dead pod blamed for a live attack, and a measurement I should have replaced with ten minutes of reading."
 image: images/tephra-day10-card.png
+results_where: "run 2, kernel 5.15"
+results:
+  - {s: ok, k: "attacks", v: "22 / 22"}
+  - {s: ok, k: "blocking", v: "6 / 6"}
+  - {s: ok, k: "held-out evasions", v: "8 / 9"}
+  - {s: warn, k: "E26", v: "blamed a dead pod"}
+  - {s: warn, k: "loopback cost", v: "−12.7%, limit 2 points"}
 ---
 
 ![Run 2 on 5.15: 22 of 22 attacks, 6 of 6 blocking, 8 of 9 held-out, and the misses kept](/images/tephra-day10-card.png)

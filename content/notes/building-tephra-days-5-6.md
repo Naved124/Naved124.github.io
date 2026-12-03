@@ -11,6 +11,11 @@ tags:
   - blue-team
 description: "A new AWS account's CPU limit paused testing for four days. Then the blocking and two-step rules ran on the oldest kernel Tephra supports, 5.15, in a lab with no open ports that boots the kernel under test."
 image: images/tephra-day5-6-card.png
+results_where: "Ubuntu 22.04, kernel 5.15"
+results:
+  - {s: ok, k: "kernel tests, blocking included", v: "25 / 25"}
+  - {s: ok, k: "BPF LSM on the 5.15 kernel", v: "active"}
+  - {s: warn, k: "vCPU limit", v: "8 → 16"}
 ---
 
 ![The lab: a throwaway EC2 machine with no open ports, booted into the kernel under test](/images/tephra-day5-6-lab.png)

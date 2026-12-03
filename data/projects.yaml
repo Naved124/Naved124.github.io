@@ -1,0 +1,23 @@
+- name: Tephra
+  what: Runtime threat detection for Kubernetes nodes, with eBPF in the kernel and an agent in Go.
+  lang: Go, C
+  state: v0.1.0-rc.1
+  repo: https://github.com/tephrasec/tephra
+  series: tephra
+- name: reconforge
+  what: Recon to pentest report, with CVE matching checked against versions and a scope guard.
+  lang: Python
+  state: v0.3
+  repo: https://github.com/Naved124/reconforge
+  series: reconforge
+- name: sentinel-detections
+  what: KQL detection rules for Microsoft Sentinel that must pass tests before they count.
+  lang: KQL
+  state: rules
+  repo: https://github.com/Naved124/sentinel-detections
+  series: sentinel
+- name: logsift
+  what: Rebuilds an attack timeline from web, auth and CloudTrail logs into an incident report.
+  lang: Python
+  state: tool
+  repo: https://github.com/Naved124/logsift

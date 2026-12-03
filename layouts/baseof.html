@@ -4,14 +4,14 @@
   {{ partial "head.html" . }}
 </head>
 <body>
-  <a class="skip" href="#main">skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
   {{ partial "header.html" . }}
   <main id="main" class="wrap">
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
-  {{ range slice "js/copy.js" "js/fx.js" }}{{ with resources.Get . | minify | fingerprint }}
+  {{ with resources.Get "js/copy.js" | minify | fingerprint }}
   <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
-  {{ end }}{{ end }}
+  {{ end }}
 </body>
 </html>

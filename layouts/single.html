@@ -1,46 +1,58 @@
 {{ define "main" }}
 {{ partial "publish-guard.html" . }}
 {{ $isPost := in (slice "writeups" "notes" "bugs") .Section }}
-<article class="post">
+{{ $e := partial "entry-meta.html" . }}
+{{ $toc := and $isPost (ne .Params.toc false) (gt .WordCount 400) }}
+{{ $aside := and $isPost (or .Params.results $toc) }}
+<article class="post{{ if $aside }} has-aside{{ end }}">
   <header class="post-head">
-    {{ if $isPost }}<p class="crumb"><a href="{{ .CurrentSection.RelPermalink }}">~/{{ .Section }}</a></p>{{ end }}
-    <h1>{{ .Title }}</h1>
+    {{ if $isPost }}<p class="kicker"><a href="{{ .CurrentSection.RelPermalink }}">{{ $e.kicker }}</a></p>{{ end }}
+    <h1>{{ if $isPost }}{{ $e.title }}{{ else }}{{ .Title }}{{ end }}</h1>
     {{ if $isPost }}
     <p class="byline">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
-      <span aria-hidden="true">·</span> {{ .ReadingTime }} min read
-      {{ if ne .Lastmod .Date }}<span aria-hidden="true">·</span> updated {{ .Lastmod.Format "2 Jan 2006" }}{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>, {{ .ReadingTime }} minute read{{ if ne .Lastmod .Date }}, updated {{ .Lastmod.Format "2 January 2006" }}{{ end }}
     </p>
     {{ end }}
   </header>
 
+  {{ if $aside }}
+  <aside class="post-aside">
+    {{ with .Params.results }}
+    <section class="panel" aria-label="results">
+      <p class="panel-head"><span>Results</span>{{ with $.Params.results_where }}<span>{{ . }}</span>{{ end }}</p>
+      {{ partial "results.html" . }}
+    </section>
+    {{ end }}
+    {{ if $toc }}
+    <nav class="toc" aria-label="contents">
+      <p class="toc-head">Contents</p>
+      {{ .TableOfContents }}
+    </nav>
+    {{ end }}
+  </aside>
+  {{ end }}
+
+  <div class="post-body">
   {{- /* Fact box for writeups and bug posts */}}
   {{ $facts := slice }}
   {{ if eq .Section "writeups" }}
     {{ $facts = slice
-      (dict "k" "platform"   "v" .Params.platform)
-      (dict "k" "os"         "v" .Params.os)
-      (dict "k" "difficulty" "v" .Params.difficulty)
-      (dict "k" "solved"     "v" .Params.solved)
-      (dict "k" "time"       "v" .Params.time_spent) }}
+      (dict "k" "Platform"   "v" .Params.platform)
+      (dict "k" "OS"         "v" .Params.os)
+      (dict "k" "Difficulty" "v" .Params.difficulty)
+      (dict "k" "Solved"     "v" .Params.solved)
+      (dict "k" "Time"       "v" .Params.time_spent) }}
   {{ else if eq .Section "bugs" }}
     {{ $facts = slice
-      (dict "k" "program"  "v" .Params.program)
-      (dict "k" "class"    "v" .Params.vuln_class)
-      (dict "k" "severity" "v" .Params.severity)
-      (dict "k" "status"   "v" .Params.status) }}
+      (dict "k" "Program"  "v" .Params.program)
+      (dict "k" "Class"    "v" .Params.vuln_class)
+      (dict "k" "Severity" "v" .Params.severity)
+      (dict "k" "Status"   "v" .Params.status) }}
   {{ end }}
   {{ with $facts }}
   <dl class="facts">
     {{ range . }}{{ if .v }}<div><dt>{{ .k }}</dt><dd>{{ .v }}</dd></div>{{ end }}{{ end }}
   </dl>
-  {{ end }}
-
-  {{ if and $isPost (ne .Params.toc false) (gt .WordCount 400) }}
-  <details class="toc" open>
-    <summary>contents</summary>
-    {{ .TableOfContents }}
-  </details>
   {{ end }}
 
   <div class="prose">
@@ -55,8 +67,7 @@
 
   {{ if $isPost }}
   {{/* Previous and next stay inside one series (front matter "series"),
-       in date order: previous is the earlier post, next the later one.
-       A post with no series, or alone in it, has no links. */}}
+       in date order: previous is the earlier post, next the later one. */}}
   {{ with .Params.series }}
   {{ $series := where $.CurrentSection.RegularPages "Params.series" . }}
   {{ $series = $series.ByDate }}
@@ -69,11 +80,12 @@
   {{ end }}
   {{ if or $prev $next }}
   <nav class="prevnext" aria-label="more in this series">
-    {{ with $prev }}<a class="prev" href="{{ .RelPermalink }}"><span>← previous</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
-    {{ with $next }}<a class="next" href="{{ .RelPermalink }}"><span>next →</span>{{ .Title }}</a>{{ end }}
+    {{ with $prev }}<a class="prev" href="{{ .RelPermalink }}"><span>Previous</span>{{ (partial "entry-meta.html" .).title }}</a>{{ else }}<span></span>{{ end }}
+    {{ with $next }}<a class="next" href="{{ .RelPermalink }}"><span>Next</span>{{ (partial "entry-meta.html" .).title }}</a>{{ end }}
   </nav>
   {{ end }}
   {{ end }}
   {{ end }}
+  </div>
 </article>
 {{ end }}

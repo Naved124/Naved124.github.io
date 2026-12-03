@@ -1,0 +1,6 @@
+{{- /* A post's share card (front matter `image`) is for link previews only:
+   when the post's body embeds that same image, it is left out of the page. */ -}}
+{{- $card := "" }}{{ with .Page.Params.image }}{{ $card = printf "/%s" (strings.TrimPrefix "/" .) }}{{ end }}
+{{- if ne .Destination $card -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">
+{{- end -}}

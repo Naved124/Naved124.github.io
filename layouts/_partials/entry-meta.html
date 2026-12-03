@@ -1,0 +1,10 @@
+{{- /* Splits "Building tephra, day 15: no gap across a restart" into a kicker
+   ("Tephra, day 15") and a headline ("No gap across a restart"). Titles
+   that don't follow the pattern keep their section as the kicker. */ -}}
+{{- $m := findRESubmatch `^Building (\w+), (days? [0-9]+(?: and [0-9]+)?): (.+)$` .Title 1 }}
+{{- if $m }}
+  {{- $x := index $m 0 }}
+  {{- return (dict "kicker" (printf "%s, %s" (index $x 1 | strings.FirstUpper) (index $x 2)) "title" (index $x 3 | strings.FirstUpper)) }}
+{{- else }}
+  {{- return (dict "kicker" (cond (eq .Section "notes") "Notebook" (.Section | strings.FirstUpper)) "title" .Title) }}
+{{- end }}

@@ -11,6 +11,12 @@ tags:
   - evasion
 description: "Nine attacks committed before any fix, then three fixes each aimed at a whole class: alerts drowned in a flood, a process borrowing another pod's identity, and remote sessions hidden on loopback. Plus a false positive solved by a lab instead of a guess."
 image: images/tephra-day9-card.png
+results_where: "fixes, 21 Nov"
+results:
+  - {s: ok, k: "drown the signal", v: "fixed"}
+  - {s: ok, k: "borrowed identity", v: "fixed"}
+  - {s: ok, k: "hidden session channels", v: "fixed"}
+  - {s: warn, k: "held-out tests", v: "written before the fixes"}
 ---
 
 ![Nine held-out attacks committed before the three fixes, in git order](/images/tephra-day9-card.png)

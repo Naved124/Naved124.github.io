@@ -11,6 +11,13 @@ tags:
   - blue-team
 description: "Eight evasions written against my own rules (three got through), blocking in the kernel with BPF LSM and every safety catch I could think of, and rules that need two events to fire."
 image: images/tephra-day4-card.png
+results_where: "kernel 7.0"
+results:
+  - {s: bad, k: "E01 shell copied to /tmp", v: "missed"}
+  - {s: bad, k: "E02 session inside Python", v: "missed"}
+  - {s: bad, k: "E07 kill the agent, then act", v: "missed"}
+  - {s: ok, k: "evasions detected", v: "5 of 8"}
+  - {s: ok, k: "blocking on", v: "7 of 7 refused"}
 ---
 
 ![Eight evasions against my own rules: five caught, three got through](/images/tephra-day4-evasions.png)

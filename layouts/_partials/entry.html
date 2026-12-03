@@ -1,0 +1,9 @@
+{{- /* One notebook entry: kicker, date, headline, then the results lines,
+   or the summary when the post has none. */ -}}
+{{- $e := partial "entry-meta.html" . }}
+<article class="entry">
+  <p class="e-meta"><span>{{ $e.kicker }}</span><span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time>{{ with .Params.results_where }}, {{ . }}{{ end }}</span></p>
+  <h3><a href="{{ .RelPermalink }}">{{ $e.title }}</a></h3>
+  {{- with .Params.results }}{{ partial "results.html" . }}
+  {{- else }}<p class="e-sum">{{ .Description | default .Summary | plainify | truncate 180 }}</p>{{ end }}
+</article>

@@ -1,4 +1,4 @@
 ---
-title: "bugs"
+title: "Bugs"
 ---
 Bug bounty updates and disclosed findings.

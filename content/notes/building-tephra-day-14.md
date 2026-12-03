@@ -11,6 +11,13 @@ tags:
   - benchmarking
 description: "Moving the project into its own organisation, shipping v0.1.0-rc.1 with signed images and a signed chart, checking it the way a stranger would, then a run on three kernels whose numbers I later had to throw out."
 image: images/tephra-day14-card.png
+results_where: "v0.1.0-rc.1"
+results:
+  - {s: ok, k: "release signature", v: "verified, pinned by digest"}
+  - {s: ok, k: "kernel tests", v: "43 / 43 on 3 kernels"}
+  - {s: ok, k: "benchmark cells", v: "125 / 125 each"}
+  - {s: warn, k: "identity by content", v: "silently off"}
+  - {s: warn, k: "results", v: "not published"}
 ---
 
 ![v0.1.0-rc.1: signed, public, verified as a stranger; then three kernels, 125 of 125 benchmark cells, and a bug that voided them](/images/tephra-day14-card.png)

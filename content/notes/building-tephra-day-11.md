@@ -11,6 +11,13 @@ tags:
   - performance
 description: "A start hook mistaken for a container's own program, an attack named under the right pod a minute too late to count, and an agent that got four times faster and made the workloads slower, because it stopped throwing events away."
 image: images/tephra-day11-card.png
+results_where: "lab, kernel 5.15"
+results:
+  - {s: ok, k: "agent CPU, exec", v: "83.8% → 20.1%"}
+  - {s: ok, k: "drops, network", v: "2,265,943 → 0"}
+  - {s: ok, k: "Python false alarms", v: "227 → 0"}
+  - {s: warn, k: "after a flood", v: "agent 54–60 s behind"}
+  - {s: warn, k: "network cost", v: "−10.4% → −18.9%"}
 ---
 
 ![Agent CPU on exec 83.8% → 20.1%, drops on network 2.27 million → 0, and the cost that showed up when nothing was dropped](/images/tephra-day11-card.png)

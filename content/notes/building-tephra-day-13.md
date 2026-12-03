@@ -11,6 +11,13 @@ tags:
   - detection-engineering
 description: "Two ways a sensor's own kill record got lost, a kernel that refuses a short list of moves while no agent is watching, a deadlock that froze a whole node, and an unpatched Linux 5.15 built from kernel.org to test on."
 image: images/tephra-day13-card.png
+results_where: "lab, kernel 5.15"
+results:
+  - {s: ok, k: "R030 on agent kill", v: "8 / 8"}
+  - {s: ok, k: "E07, E14", v: "read refused while blind"}
+  - {s: ok, k: "attacks", v: "22 / 22"}
+  - {s: warn, k: "early run", v: "node deadlocked"}
+  - {s: warn, k: "repeated kills", v: "5 min back-off"}
 ---
 
 ![R030 8 of 8, E07 and E14 refused while blind, and the deadlock that blind mode caused first](/images/tephra-day13-card.png)

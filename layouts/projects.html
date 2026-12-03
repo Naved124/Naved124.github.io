@@ -1,0 +1,19 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+</header>
+<div class="proj-list">
+{{- range site.Data.projects }}
+  {{- $series := .series }}
+  {{- $posts := where (where site.RegularPages "Section" "notes") "Params.series" $series }}
+  <section class="proj">
+    <div class="proj-head"><h2><a href="{{ .repo }}">{{ .name }}</a></h2><p class="m">{{ .lang }}, {{ .state }}</p></div>
+    <p>{{ .what }}</p>
+    {{- with $posts }}
+    <p class="proj-posts">{{ len . }} {{ cond (eq (len .) 1) "post" "posts" }}, newest: <a href="{{ (index .ByDate.Reverse 0).RelPermalink }}">{{ (partial "entry-meta.html" (index .ByDate.Reverse 0)).title }}</a></p>
+    {{- end }}
+  </section>
+{{- end }}
+</div>
+{{ end }}

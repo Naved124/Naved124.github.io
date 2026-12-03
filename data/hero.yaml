@@ -1,0 +1,13 @@
+# The alert record shown on the home page: a real R001 from the Tephra lab
+# (README, 11 Nov 2026), trimmed to the fields that tell the story.
+source: "tephrad, lab cluster, 11 Nov 2026"
+rule: R001
+level: high
+fields:
+  - [ts, '"2026-11-11T19:49:26Z"']
+  - [rule, '{ "id": "R001", "level": "high" }']
+  - [title, '"Shell with a network socket as stdin and stdout"']
+  - [Image, '"/bin/sh"']
+  - [parent, '"/bin/httpd -f -p 8080 -h /tmp"']
+  - [stdin_is_socket, 'true']
+  - [k8s, '{ "namespace": "tephra-test", "pod": "probe" }']

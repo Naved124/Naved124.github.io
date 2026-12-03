@@ -11,6 +11,13 @@ tags:
   - detection-engineering
 description: "A profile that said the agent's work was cheap, two switches that cut a connection-heavy workload's cost from 21.7% to 3.1% without losing a single connection, a race that batching exposed, and a regression in busybox pods that the same lab run caught."
 image: images/tephra-day12-card.png
+results_where: "lab, kernel 5.15"
+results:
+  - {s: ok, k: "network cost", v: "−21.7% → −3.1%"}
+  - {s: ok, k: "agent CPU", v: "60% → 2%"}
+  - {s: ok, k: "requests lost", v: "0 of 600,000"}
+  - {s: warn, k: "batching race", v: "2 / 8 → 12 / 12"}
+  - {s: warn, k: "loopback cost", v: "−5.0%, limit 2 points"}
 ---
 
 ![Network cost −21.7% → −3.1%, agent CPU 60% → 2%, 600,941 events → 612, and nothing lost](/images/tephra-day12-card.png)

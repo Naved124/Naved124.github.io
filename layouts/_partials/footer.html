@@ -2,10 +2,13 @@
   <div class="wrap footer-row">
     <p>© {{ now.Year }} {{ site.Params.author }}</p>
     <ul class="links">
-      {{ with site.Params.github }}<li><a href="{{ . }}" rel="me">github</a></li>{{ end }}
-      {{ with site.Params.linkedin }}<li><a href="{{ . }}" rel="me">linkedin</a></li>{{ end }}
-      {{ with site.Params.x }}<li><a href="{{ . }}" rel="me">x</a></li>{{ end }}
-      <li><a href="{{ "index.xml" | relURL }}">rss</a></li>
+      {{ with site.Params.github }}<li><a href="{{ . }}" rel="me">GitHub</a></li>{{ end }}
+      {{ with site.Params.linkedin }}<li><a href="{{ . }}" rel="me">LinkedIn</a></li>{{ end }}
+      {{ with site.Params.x }}<li><a href="{{ . }}" rel="me">X</a></li>{{ end }}
+      {{ with site.Params.orcid }}<li><a href="{{ . }}" rel="me">ORCID</a></li>{{ end }}
+      <li><a href="https://navedkhan.dev/portfolio/">Portfolio</a></li>
+      <li><a href="{{ "tags/" | relURL }}">Tags</a></li>
+      <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
     </ul>
   </div>
   <p class="wrap disclaimer">Writeups cover retired machines and publicly disclosed findings only. Everything here was tested on systems I was authorised to test.</p>

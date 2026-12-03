@@ -11,6 +11,12 @@ tags:
   - blue-team
 description: "Network and file events filtered in the kernel, rules that have to prove themselves, an agent that gave up root, and the first real attacks run against it. Plus the first false positive, two CI failures and a signed v0.1.0."
 image: images/tephra-day3-card.png
+results_where: "harness, kind cluster"
+results:
+  - {s: ok, k: "A01 reverse shell", v: "detected, R001"}
+  - {s: ok, k: "A04 read /etc/shadow", v: "detected, R005"}
+  - {s: ok, k: "A07 cron entry", v: "detected, R008"}
+  - {s: ok, k: "attacks on 5.15 and 6.8", v: "22 / 22"}
 ---
 
 ![Most file opens never leave the kernel: three lookups decide, and only a match becomes an event](/images/tephra-day3-file-filter.png)

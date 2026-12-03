@@ -1,51 +1,31 @@
 {{ define "main" }}
 <section class="hero" aria-label="introduction">
-  <div class="term">
-    <div class="term-bar" aria-hidden="true">
-      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      <span class="term-title">{{ site.Params.handle }}@sec: ~</span>
-    </div>
-    <div class="term-body">
-      <p class="cmd"><span class="ps" aria-hidden="true">$</span> <span data-type>whoami</span></p>
-      <h1 class="hero-name">{{ site.Params.author }}<span class="hero-dot">.</span></h1>
-      <p class="hero-role">security researcher &amp; systems programmer</p>
-      <p class="cmd"><span class="ps" aria-hidden="true">$</span> <span data-type>cat focus.txt</span></p>
-      <ul class="focus">
-        <li>runtime security</li>
-        <li>detection engineering</li>
-        <li>binary analysis</li>
-      </ul>
-      <p class="cmd"><span class="ps" aria-hidden="true">$</span> <span data-type>cat readme.md</span></p>
-      <div class="prose hero-text">{{ .Content }}</div>
-      <p class="cmd" aria-hidden="true"><span class="ps">$</span> <span class="cursor"></span></p>
-    </div>
+  <div class="hero-text">
+    <h1>Security tools, built and then attacked.</h1>
+    <div class="intro">{{ .Content }}</div>
+    <p class="who"><strong>{{ site.Params.author }}</strong>, {{ lower site.Params.jobTitle }}</p>
   </div>
+  {{ with site.Data.hero }}
+  <figure class="record">
+    <figcaption><span>{{ .source }}</span><b class="lvl-{{ .level }}">{{ .rule }} {{ .level }}</b></figcaption>
+    <pre aria-label="an alert record from Tephra">{
+{{- range $i, $f := .fields }}{{ if $i }},{{ end }}
+  <span class="j-k">"{{ index $f 0 }}"</span><span class="j-p">:</span> <span class="j-v">{{ index $f 1 }}</span>
+{{- end }}
+}</pre>
+  </figure>
+  {{ end }}
 </section>
 
 {{ $sections := slice "writeups" "notes" "bugs" }}
 {{ $posts := where site.RegularPages "Section" "in" $sections }}
-
-<section aria-labelledby="latest">
-  <h2 id="latest" class="section-cmd"><span class="ps" aria-hidden="true">$</span> ls -t ~/posts</h2>
-  {{ with index $posts 0 }}
-  <a class="feature" href="{{ .RelPermalink }}">
-    <div class="feature-body">
-      <p class="feature-meta"><span class="new">new</span> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> · {{ .Section }} · {{ .ReadingTime }} min</p>
-      <h3 class="feature-title">{{ .Title }}</h3>
-      {{ with .Description }}<p class="feature-desc">{{ . }}</p>{{ end }}
-      <span class="feature-go" aria-hidden="true">read <span class="arrow">→</span></span>
-    </div>
-  </a>
-  {{ end }}
-  {{ with after 1 $posts }}{{ partial "post-list.html" (dict "pages" (first 9 .) "showType" true) }}{{ end }}
+<section aria-labelledby="notebook">
+  <div class="sec-head"><h2 id="notebook">Lab notebook</h2><p>Results as measured, misses included. <a href="{{ "notes/" | relURL }}">All entries</a></p></div>
+  {{ partial "post-list.html" (dict "pages" (first 6 $posts)) }}
 </section>
 
-<section class="counts" aria-label="post counts">
-  {{ range $sections }}
-    {{ with site.GetPage (printf "/%s" .) }}
-    {{ $n := len .RegularPages }}
-    {{ if gt $n 0 }}<a href="{{ .RelPermalink }}"><strong>{{ $n }}</strong> {{ .Title | lower }}</a>{{ end }}
-    {{ end }}
-  {{ end }}
+<section aria-labelledby="projects">
+  <div class="sec-head"><h2 id="projects">Projects</h2><p>Source on GitHub. <a href="{{ "projects/" | relURL }}">Details</a></p></div>
+  {{ partial "project-table.html" . }}
 </section>
 {{ end }}

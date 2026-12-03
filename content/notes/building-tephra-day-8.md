@@ -11,6 +11,12 @@ tags:
   - evasion
 description: "Eight attacks committed before any fix, programs recognised by what they are instead of what they're called, a sensor that leaves a record however it's stopped, and the first real exam on two kernels, including the alert flood that buried the one alert that mattered."
 image: images/tephra-day8-card.png
+results_where: "kernels 7.0 and 5.15"
+results:
+  - {s: warn, k: "held-out evasions, before", v: "2 of 8"}
+  - {s: ok, k: "held-out evasions, run 1", v: "6 of 8"}
+  - {s: ok, k: "E07 on 5.15", v: "caught, R005 + R030"}
+  - {s: bad, k: "E07 on 7.0", v: "buried under 15,422 alerts"}
 ---
 
 ![Held-out evasions detected: 2 of 8 before the fixes, 6 of 8 after](/images/tephra-day8-heldout.png)
