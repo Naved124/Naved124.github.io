@@ -29,8 +29,10 @@
   --measure: 40rem;
   --radius: 6px;
 }
+/* Dark: the visitor's system setting, unless they picked light with the
+   header button; or their explicit pick of dark. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #111317;
     --panel: #171a1f;
     --line: #262a31;
@@ -45,6 +47,22 @@
     --j-val: #d8c9a4;
   }
 }
+:root[data-theme="dark"] {
+  --bg: #111317;
+  --panel: #171a1f;
+  --line: #262a31;
+  --line-soft: #1f232a;
+  --text: #e4e6ea;
+  --body: #d3d6db;
+  --muted: #8b919b;
+  --ok: #6cc28a;
+  --warn: #e0a43a;
+  --bad: #e5645b;
+  --j-key: #b6bdc9;
+  --j-val: #d8c9a4;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -71,6 +89,13 @@ a:hover { text-decoration-color: currentColor; }
 .site-header nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .site-header nav a { font-size: 15px; color: var(--muted); text-decoration: none; }
 .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--text); }
+.nav-row { display: flex; align-items: center; gap: 24px; }
+.theme-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.theme-btn:hover { color: var(--text); border-color: var(--muted); }
+.theme-btn svg { width: 16px; height: 16px; }
+.theme-btn .i-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .i-sun { display: block; } :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn .i-sun { display: block; } :root:not([data-theme="light"]) .theme-btn .i-moon { display: none; } }
 
 /* ---------- home ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 56px; align-items: center; margin-bottom: 64px; }

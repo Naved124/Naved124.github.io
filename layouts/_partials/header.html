@@ -1,6 +1,7 @@
 <header class="site-header">
   <div class="wrap header-row">
     <a class="mark" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}, home">naved<span>khan.dev</span></a>
+    <div class="nav-row">
     <nav aria-label="main">
       <ul>
         {{- $current := . }}
@@ -14,5 +15,10 @@
         {{- end }}
       </ul>
     </nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch between light and dark">
+      <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+    </div>
   </div>
 </header>
