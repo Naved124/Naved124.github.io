@@ -260,3 +260,20 @@ code, pre { font-family: var(--mono); }
   .site-header nav, .theme-btn, .skip, .copy-btn { display: none; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- about ---------- */
+.about-first { min-height: 0; padding: 6vh 0 0; }
+.about-first .lines { margin: 0; }
+.rows { margin: 96px 0 0; border-top: 1px solid var(--line); }
+.rows div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 40px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.rows dt { font: 14px/1.9 var(--mono); color: var(--muted); }
+.rows dd { margin: 0; max-width: 44em; font-size: 18px; line-height: 1.65; color: var(--body); }
+.rows dd p { margin: 0; }
+.rows dd a { color: var(--fg); }
+.about-note { margin-top: 40px; font-size: 14px; color: var(--muted); max-width: 44em; }
+.about-note p { margin: 0; }
+@media (max-width: 720px) {
+  .rows { margin-top: 56px; }
+  .rows div { grid-template-columns: 1fr; gap: 2px; }
+  .rows dd { font-size: 16.5px; }
+}

@@ -1,18 +1,27 @@
 ---
 title: "About"
+layout: about
 toc: false
+description: "MD Naved Raja Khan: security researcher and systems programmer. Builds detection tools, attacks them, and writes down what got through."
+lines:
+  - "I'm Naved."
+  - "I build security tools <span>and then try to break them.</span>"
+last: "Powered by segfaults, Spotify and seinen."
+rows:
+  - k: Who
+    v: "MD Naved Raja Khan. Security researcher and systems programmer, B.Tech CSE student graduating in 2027, India."
+  - k: Breaks
+    v: "6 high-severity vulnerabilities reported in AI model-serving infrastructure (Xinference and BentoML), each with a tested proof of concept. In coordinated disclosure; write-ups land in [Bugs](/bugs/) once the fixes ship."
+  - k: Builds
+    v: "[Tephra](https://github.com/tephrasec/tephra), an eBPF threat sensor for Kubernetes I attack with my own evasion harness. [Fulgurite](https://github.com/Naved124/fulgurite), a decompiler that admits when it's guessing. [logsift](https://github.com/Naved124/logsift), [sentinel-detections](https://github.com/Naved124/sentinel-detections) and [reconforge](https://github.com/Naved124/reconforge) for the jobs in between."
+  - k: Practises
+    v: "Hack The Box, Skilled rank. The fastest way to find a detection rule's blind spot is to think like the person avoiding it."
+  - k: Runs on
+    v: "Arch Linux and Hyprland. kernel > userspace."
+  - k: Speaks
+    v: "C, Go, Rust, Python, Bash. eBPF, ELF and PE, KQL. Kubernetes, Docker, AWS, Terraform."
+  - k: Looking for
+    v: "Security engineering, detection and research roles from January 2027. The short version is the [portfolio](/portfolio/)."
+  - k: Find me
+    v: "[GitHub](https://github.com/Naved124), [LinkedIn](https://www.linkedin.com/in/md-naved-raja-khan-5102a52a0), [X](https://x.com/navedsec), [ORCID](https://orcid.org/0009-0004-0426-2822), [Hack The Box](https://profile.hackthebox.com/profile/019fff3f-1f44-7340-a937-47140f1f94a2), or [email](mailto:navedk6263@gmail.com)."
 ---
-
-I'm MD Naved Raja Khan, a security researcher and systems programmer, and a B.Tech CSE student (graduating 2027) from India.
-
-**What I do:** build low-level security tools, then measure what they miss. Tephra is a runtime security sensor for Kubernetes (eBPF in C, an agent in Go). Fulgurite is a decompiler in Rust. logsift rebuilds an attack timeline from raw logs, sentinel-detections is a set of KQL rules that must pass tests before they count, and reconforge turns recon into a report.
-
-**Practice:** Hack The Box (Skilled), because the fastest way to find a detection rule's blind spot is to think like the person avoiding it.
-
-**Background:** C, Go, Rust, Python, Bash; Linux daily for 4 years; Kubernetes, Docker, AWS and Terraform.
-
-**Looking for:** security engineering, detection and research roles.
-
-You can find me on [GitHub](https://github.com/Naved124), [LinkedIn](https://www.linkedin.com/in/md-naved-raja-khan-5102a52a0) and [ORCID](https://orcid.org/0009-0004-0426-2822).
-
-> Writeups on this site cover retired machines only, and bug posts cover findings that were disclosed or that I was allowed to share.

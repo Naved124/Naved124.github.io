@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{- /* About: statement lines (front matter `lines`, `last`), then a list of
+   rows (`rows`, each k and v in markdown). */ -}}
+<section class="first about-first" aria-label="about">
+  <ul class="lines">
+    {{- range .Params.lines }}<li>{{ . | safeHTML }}</li>{{ end }}
+    {{- with .Params.last }}<li class="last">{{ . }}</li>{{ end }}
+  </ul>
+</section>
+<dl class="rows">
+  {{- range .Params.rows }}
+  <div class="reveal"><dt>{{ .k }}</dt><dd>{{ .v | markdownify }}</dd></div>
+  {{- end }}
+</dl>
+{{ end }}
