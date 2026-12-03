@@ -1,0 +1,16 @@
+# Security advisories. While a report is in triage, only the target,
+# count, severity and status go on the page: no vulnerability details
+# until the fix is public. Add `id` (GHSA/CVE) and `url` once published.
+- target: Xinference
+  url_project: https://github.com/xorbitsai/inference
+  count: 5
+  severity: high
+  reported: Dec 2026
+  status: in triage
+
+- target: BentoML
+  url_project: https://github.com/bentoml/BentoML
+  count: 1
+  severity: high
+  reported: Dec 2026
+  status: in triage

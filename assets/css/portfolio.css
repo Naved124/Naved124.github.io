@@ -1,0 +1,140 @@
+/* navedkhan.dev/portfolio (layouts/portfolio.html)
+   One idea: the first screen states four facts and nothing else; every
+   section after it opens with one of those facts and then shows the proof.
+   Geist (SIL OFL 1.1, see fonts/geist/OFL.txt), self-hosted. Dark only. */
+
+@font-face { font-family: "Geist"; src: url("../fonts/geist/geist-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/geist/geist-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/geist/geist-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../fonts/geist/geist-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --bg: #0b0b0c;
+  --fg: #f2f2f3;      /* statements */
+  --body: #c3c4c8;    /* reading text */
+  --muted: #74767c;   /* second half of a claim, labels */
+  --line: #1e1f22;
+  --miss: #e5a23e;    /* what got past */
+  --hi: #f0675c;      /* severity */
+  --pad: clamp(20px, 5.6vw, 72px);
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #4a4c51; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--fg); color: var(--bg); padding: 4px 10px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* ---------- bar ---------- */
+.bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; padding: 34px var(--pad) 0; font-size: 14px; color: var(--muted); }
+.bar a { text-decoration: none; }
+.bar a:hover { color: var(--fg); }
+.bar nav { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+
+/* ---------- first screen ---------- */
+.first { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 150px var(--pad) 44px; }
+.facts { list-style: none; margin: auto 0; padding: 0; }
+.facts li { font-size: clamp(28px, 3.3vw, 50px); font-weight: 500; line-height: 1.2; letter-spacing: -.03em; margin: 0 0 8px; }
+.facts li span, .claim h2 span { color: var(--muted); }
+.facts li.last { margin-top: .8em; color: var(--muted); }
+.sign { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 64px; }
+.sign h1 { font-size: 17px; font-weight: 600; margin: 0 0 2px; letter-spacing: -.005em; }
+.sign p { margin: 0; font-size: 15px; color: var(--muted); }
+.down { font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.down:hover { color: var(--fg); }
+
+/* The one moment of motion: the four facts arrive in turn. Without
+   animation support (or with reduced motion) they are simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .facts li { animation: arrive .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .facts li:nth-child(2) { animation-delay: .45s; }
+  .facts li:nth-child(3) { animation-delay: .9s; }
+  .facts li:nth-child(4) { animation-delay: 1.6s; }
+  .sign { animation: arrive .7s 2.1s both; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- claim + proof ---------- */
+.claim { padding: 112px var(--pad) 0; scroll-margin-top: 24px; }
+.claim h2 { max-width: 1180px; margin: 0 0 40px; padding-top: 28px; border-top: 1px solid var(--line); font-size: clamp(26px, 2.7vw, 38px); font-weight: 500; line-height: 1.2; letter-spacing: -.028em; }
+.proof { max-width: 1180px; padding-left: min(22%, 260px); }
+.lead { margin: 0 0 40px; max-width: 40em; font-size: 19px; line-height: 1.65; color: var(--body); }
+.lead strong { color: var(--fg); font-weight: 600; }
+.aside { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+
+.ledger { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.ledger th { text-align: left; font-weight: 400; font-size: 13px; color: var(--muted); padding: 0 20px 10px 0; border-bottom: 1px solid var(--line); }
+.ledger td { padding: 16px 20px 16px 0; border-bottom: 1px solid var(--line); }
+.ledger td:first-child { font-weight: 600; }
+.ledger .hi { color: var(--hi); }
+.ledger .st { color: var(--miss); }
+
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 40px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.nums div { padding: 22px 20px 24px 0; }
+.nums div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.nums dt { font-size: clamp(30px, 3vw, 42px); font-weight: 500; letter-spacing: -.04em; line-height: 1.1; margin-bottom: 8px; }
+.nums dd { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.nums .miss dt { color: var(--miss); }
+
+.built { list-style: none; margin: 0; padding: 0; max-width: 46em; }
+.built li { padding: 12px 0 12px 22px; position: relative; color: var(--body); font-size: 16px; border-bottom: 1px solid var(--line); }
+.built li:first-child { padding-top: 0; }
+.built li:first-child::before { top: .78em; }
+.built li::before { content: ""; position: absolute; left: 0; top: calc(12px + .78em); width: 9px; border-top: 1px solid var(--muted); }
+
+.links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin: 24px 0 0; font-size: 15.5px; }
+.links span { margin-left: auto; font: 13px var(--mono); color: var(--muted); }
+
+.tools { list-style: none; margin: 0; padding: 0; }
+.tools li { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 8px 32px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.tools li:first-child { padding-top: 0; }
+.tools h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.015em; }
+.tools h3 a { text-decoration: none; }
+.tools h3 a:hover { text-decoration: underline; }
+.tools p { margin: 0; color: var(--body); font-size: 16px; max-width: 42em; }
+.tools span { font: 13px var(--mono); color: var(--muted); }
+
+.cv { margin: 0; }
+.cv div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 4px 32px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.cv div:first-child { padding-top: 0; }
+.cv dt { font-size: 14px; color: var(--muted); line-height: 1.9; }
+.cv dd { margin: 0; color: var(--body); font-size: 16px; max-width: 44em; }
+
+.mail { margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 500; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.mail a { text-decoration-thickness: 2px; text-underline-offset: 8px; }
+
+/* ---------- footer ---------- */
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 140px; padding: 24px var(--pad) 32px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.foot span:last-child { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--fg); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 900px) {
+  .proof { padding-left: 0; }
+  .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nums div:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .nums div:nth-child(4) { border-top: 1px solid var(--line); }
+  .tools li { grid-template-columns: 1fr; gap: 4px; }
+  .ledger { display: block; overflow-x: auto; white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .bar { padding-top: 22px; }
+  .bar .home span { display: none; }
+  .first { padding-top: 110px; }
+  .sign { flex-direction: column; align-items: flex-start; }
+  .claim { padding-top: 80px; }
+  .lead { font-size: 17px; }
+  .cv div { grid-template-columns: 1fr; gap: 2px; }
+  .links span { margin-left: 0; width: 100%; }
+}
+@media print {
+  .bar, .down, .skip { display: none; }
+  .first { min-height: 0; }
+}

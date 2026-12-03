@@ -6,7 +6,7 @@
       {{ with site.Params.linkedin }}<li><a href="{{ . }}" rel="me">LinkedIn</a></li>{{ end }}
       {{ with site.Params.x }}<li><a href="{{ . }}" rel="me">X</a></li>{{ end }}
       {{ with site.Params.orcid }}<li><a href="{{ . }}" rel="me">ORCID</a></li>{{ end }}
-      <li><a href="https://navedkhan.dev/portfolio/">Portfolio</a></li>
+      <li><a href="{{ "portfolio/" | relURL }}">Portfolio</a></li>
       <li><a href="{{ "tags/" | relURL }}">Tags</a></li>
       <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
     </ul>

@@ -1,0 +1,96 @@
+# The projects on the page, in order. Each one has:
+#   results: what was measured, marked ok (held), warn (a gap or problem)
+#            or bad (a failure). Misses stay in.
+#   built:   two or three lines on how it works.
+#   links:   label + url, shown under the name.
+
+- id: tephra
+  name: Tephra
+  what: Runtime threat detection for Kubernetes nodes. eBPF programs watch the kernel, and a Go agent ties each event to its pod, runs the rules and sends alerts to Grafana.
+  lang: Go, eBPF (C)
+  state: v0.1.0-rc.1
+  links:
+    - { label: Code, url: "https://github.com/tephrasec/tephra" }
+    - { label: Docs, url: "https://tephrasec.tech" }
+    - { label: Build log, url: "https://navedkhan.dev/notes/building-tephra-day-1/" }
+  results_where: lab cluster, Linux 5.15
+  results:
+    - { s: ok, k: attack techniques caught, v: "22" }
+    - { s: ok, k: detection rules, v: "37" }
+    - { s: ok, k: rules that can also block, v: "6" }
+    - { s: warn, k: evasion attempts that got past, v: "4 of 27" }
+    - { s: warn, k: caught only partly, v: "1 of 27" }
+  built:
+    - Hooks process, file, network, privilege, namespace, module and BPF activity. Runs with four capabilities and a read-only root filesystem, not as root.
+    - Recognises the container runtime by device and inode, not by path, so a copied binary can't borrow its exemptions.
+    - Correlation rules link events inside a pod, such as a file downloaded and then run. Signed images and a Helm chart.
+
+- id: fulgurite
+  name: Fulgurite
+  what: A disassembler and decompiler that shows how sure it is. Every claim carries a confidence and its evidence, any line can answer "why does it say this?", and a rejected guess stays rejected.
+  lang: Rust
+  state: M1 nearly done
+  links:
+    - { label: Code, url: "https://github.com/Naved124/fulgurite" }
+  results_where: tests and fuzzing
+  results:
+    - { s: ok, k: architectures, v: "x86-64, ARM64" }
+    - { s: ok, k: file formats, v: "ELF, PE" }
+    - { s: ok, k: checked against, v: "readelf, objdump, llvm-mc" }
+    - { s: ok, k: fuzz targets, v: "4" }
+    - { s: warn, k: function recovery vs IDA, v: "not measured yet" }
+  built:
+    - The ARM64 decoder is generated from Arm's machine-readable specification, not written by hand.
+    - Recovers functions from control flow, jump tables and PLT stubs, and builds cross-references.
+    - Every result lives in a fact store with its status, confidence and evidence, cached in SQLite.
+
+- id: logsift
+  name: logsift
+  what: Reads web server, Linux auth and AWS CloudTrail logs, links activity by source and writes an incident report that says what happened, when, from where, and whether it worked.
+  lang: Python
+  state: tool
+  links:
+    - { label: Code, url: "https://github.com/Naved124/logsift" }
+  results_where: test logs
+  results:
+    - { s: ok, k: detections across 3 log types, v: "19" }
+    - { s: ok, k: output per attacker, v: "1 timeline" }
+    - { s: ok, k: third-party dependencies, v: "0" }
+  built:
+    - A scanner that hits the website, brute-forces SSH and then uses stolen AWS keys from the same address shows up as one timeline, not three alerts.
+    - Each finding is marked succeeded, possible or unknown, instead of only firing.
+    - Reads rotated .gz logs and CloudTrail objects directly; an exit code makes it usable from cron or CI.
+
+- id: reconforge
+  name: reconforge
+  what: The first hour of an authorised pentest, automated (scan, CVE match, module suggestions, report) with the tester kept in control.
+  lang: Python
+  state: v0.3
+  links:
+    - { label: Code, url: "https://github.com/Naved124/reconforge" }
+  results_where: by design, tested
+  results:
+    - { s: ok, k: targets scanned outside scope, v: "0" }
+    - { s: ok, k: exploits run automatically, v: "0" }
+    - { s: ok, k: CVE confidence levels, v: "4" }
+  built:
+    - The scope guard refuses any target outside the approved scope file before Nmap runs.
+    - Matches services to CVEs through the NVD API, then checks the version against each CVE's affected ranges. Anything it can't compare is marked unconfirmed.
+    - Writes a Metasploit resource script with every line commented out until a person reviews it.
+
+- id: sentinel-detections
+  name: sentinel-detections
+  what: KQL detection rules for Microsoft Sentinel, mapped to ATT&CK. Each one ships with a triage playbook and tests that prove it fires on the attack and stays quiet on normal activity.
+  lang: KQL
+  state: 15 rules
+  links:
+    - { label: Code, url: "https://github.com/Naved124/sentinel-detections" }
+  results_where: Kusto emulator, CI
+  results:
+    - { s: ok, k: rules, v: "15" }
+    - { s: ok, k: log sources, v: "4" }
+    - { s: ok, k: tests per rule, v: "2 or more" }
+  built:
+    - Covers Entra ID sign-ins and audit logs, Azure activity and Linux syslog, from password spraying and MFA fatigue to logging being switched off.
+    - Tests run on the Kusto emulator, the engine Sentinel uses, so no Azure subscription is needed.
+    - A linter built on Microsoft's KQL parser checks every table, column and entity mapping before tests run.

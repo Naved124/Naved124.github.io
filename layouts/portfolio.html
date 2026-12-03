@@ -1,0 +1,172 @@
+{{- /* The portfolio: a standalone page with its own look (no site header,
+   footer or baseof). The first screen states four facts; each section after
+   it opens with one of those facts and shows the proof.
+   Data: data/portfolio/advisories.yaml and data/portfolio/projects.yaml. */ -}}
+{{- $d := hugo.Data.portfolio -}}
+{{- $vulns := 0 }}{{ range $d.advisories }}{{ $vulns = add $vulns .count }}{{ end -}}
+{{- $tephra := index (where $d.projects "id" "tephra") 0 -}}
+{{- $fulg := index (where $d.projects "id" "fulgurite") 0 -}}
+{{- $title := printf "%s · %s" .Title site.Params.author -}}
+{{- $img := .Params.image | absURL -}}
+{{- $css := resources.Get "css/portfolio.css" | minify | fingerprint -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <meta property="og:site_name" content="{{ site.Params.author }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $img }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.Params.author }}, security research and systems engineering">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="{{ site.Params.xHandle }}">
+  <meta name="twitter:creator" content="{{ site.Params.xHandle }}">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ .Description }}">
+  <meta name="twitter:image" content="{{ $img }}">
+  {{ partial "jsonld.html" (dict "page" . "img" $img "desc" .Description "post" false) }}
+  <link rel="preload" href="{{ "fonts/geist/geist-sans-latin-500-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="home" href="{{ "/" | relURL }}">navedkhan.dev<span> / portfolio</span></a>
+    <nav aria-label="Sections">
+      <a href="#disclosures">Disclosures</a>
+      <a href="#systems">Systems</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+<main id="main">
+<section class="first" aria-label="Introduction">
+  <ul class="facts">
+    <li>Found {{ $vulns }} high-severity vulnerabilities in AI infrastructure.</li>
+    <li>Built a kernel threat sensor, <span>then attacked it 27 times.</span></li>
+    <li>Writing a decompiler <span>that admits when it's guessing.</span></li>
+    <li class="last">Still an undergraduate.</li>
+  </ul>
+  <div class="sign">
+    <div><h1>{{ site.Params.author }}</h1><p>Security research and systems engineering. Open to roles from January 2027.</p></div>
+    <a class="down" href="#disclosures">Scroll for the proof</a>
+  </div>
+</section>
+
+<section class="claim" id="disclosures" aria-labelledby="c1">
+  <h2 id="c1">Found {{ $vulns }} high-severity vulnerabilities in AI infrastructure.</h2>
+  <div class="proof">
+    <p class="lead">Model-serving frameworks put machine learning models on the network, often with far more access than anyone intended. Each finding was reported with a working, tested proof of concept.</p>
+    <table class="ledger">
+      <thead><tr><th>Project</th><th>Findings</th><th>Severity</th><th>Proof of concept</th><th>Reported</th><th>Status</th></tr></thead>
+      <tbody>
+      {{- range $d.advisories }}
+        <tr>
+          <td><a href="{{ .url_project }}">{{ .target }}</a></td>
+          <td>{{ .count }}</td>
+          <td class="hi">{{ .severity }}</td>
+          <td>tested</td>
+          <td>{{ .reported }}</td>
+          <td class="st">{{ if .id }}<a href="{{ .url }}">{{ .id }}</a>{{ else }}{{ .status }}{{ end }}</td>
+        </tr>
+      {{- end }}
+      </tbody>
+    </table>
+    <p class="aside">Coordinated disclosure: details are published once the fixes ship.</p>
+  </div>
+</section>
+
+<section class="claim" id="systems" aria-labelledby="c2">
+  <h2 id="c2">Built a kernel threat sensor, <span>then attacked it 27 times.</span></h2>
+  <div class="proof">
+    <p class="lead"><strong>Tephra</strong> is runtime threat detection for Kubernetes. fentry, tracepoint and LSM probes watch the kernel; an agent in Go ties every event to its pod and runs the rules. Then a harness of 27 evasion techniques tries to get past it.</p>
+    <dl class="nums">
+      <div><dt>22</dt><dd>attack techniques caught</dd></div>
+      <div><dt>37</dt><dd>detection rules</dd></div>
+      <div><dt>6</dt><dd>rules that block in the kernel</dd></div>
+      <div class="miss"><dt>4 of 27</dt><dd>evasions got past, each one written up</dd></div>
+    </dl>
+    <ul class="built">
+      {{- range $tephra.built }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    <p class="links">{{ range $tephra.links }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}<span>Go, eBPF (C), {{ $tephra.state }}</span></p>
+  </div>
+</section>
+
+<section class="claim" aria-labelledby="c3">
+  <h2 id="c3">Writing a decompiler <span>that admits when it's guessing.</span></h2>
+  <div class="proof">
+    <p class="lead"><strong>Fulgurite</strong> attaches a confidence and its evidence to every claim it makes. Any line can answer "why does it say this?", all the way down to the bytes, and a guess you reject stays rejected.</p>
+    <dl class="nums">
+      <div><dt>2</dt><dd>architectures, x86-64 and ARM64</dd></div>
+      <div><dt>2</dt><dd>file formats, ELF and PE</dd></div>
+      <div><dt>4</dt><dd>fuzz targets</dd></div>
+      <div class="miss"><dt>M1</dt><dd>function recovery nearly done, not yet measured against IDA</dd></div>
+    </dl>
+    <ul class="built">
+      {{- range $fulg.built }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    <p class="links">{{ range $fulg.links }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}<span>Rust</span></p>
+  </div>
+</section>
+
+<section class="claim" aria-labelledby="c4">
+  <h2 id="c4">And the tools in between.</h2>
+  <div class="proof">
+    <ul class="tools">
+      {{- range $d.projects }}{{ if not (in (slice "tephra" "fulgurite") .id) }}
+      <li>
+        <h3><a href="{{ (index .links 0).url }}">{{ .name }}</a></h3>
+        <p>{{ .what }}</p>
+        <span>{{ .lang }}</span>
+      </li>
+      {{- end }}{{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="claim" id="about" aria-labelledby="c5">
+  <h2 id="c5">Still an undergraduate.</h2>
+  <div class="proof">
+    <dl class="cv">
+      <div><dt>Studying</dt><dd>B.Tech, Computer Science and Engineering, 2023 to 2027. Prestige Institute of Engineering, Management and Research, Indore.</dd></div>
+      <div><dt>Open source</dt><dd>Package maintainer in nixpkgs and a member of the NixOS GitHub organisation.</dd></div>
+      <div><dt>Internship</dt><dd>Data science intern at Sabudh Foundation, Jan to Jun 2025. Deep learning for 3D clothing geometry in a virtual try-on model.</dd></div>
+      <div><dt>Writing</dt><dd><a href="{{ "/" | relURL }}">navedkhan.dev</a>, my security research site: writeups, bug reports and build logs, failures included.</dd></div>
+      <div><dt>Practice</dt><dd>Hack The Box, Skilled rank. Bronze and Silver seasonal badges.</dd></div>
+      <div><dt>Training</dt><dd>SOC Core Skills with John Strand, Antisyphon Training (Oct 2025). Offensive Security Operations, Cybrary (Sep 2025). Google Cybersecurity Professional Certificate.</dd></div>
+      <div><dt>Works in</dt><dd>C, Go, Rust, Python, Bash. eBPF, ELF and PE internals, KQL. Linux daily for 4 years; Kubernetes, Docker, AWS, Terraform.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="claim" id="contact" aria-labelledby="c6">
+  <h2 id="c6">Hiring for security research or engineering?</h2>
+  <div class="proof">
+    <p class="mail"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    <p class="links"><a href="{{ site.Params.github }}" rel="me">GitHub</a><a href="{{ site.Params.linkedin }}" rel="me">LinkedIn</a><a href="{{ site.Params.x }}" rel="me">X</a><a href="{{ site.Params.orcid }}" rel="me">ORCID</a><a href="{{ site.Params.htb }}" rel="me">Hack The Box</a></p>
+  </div>
+</section>
+</main>
+
+  <footer class="foot">
+    <span>&copy; {{ now.Year }} {{ site.Params.author }}</span>
+    <span><a href="{{ "/" | relURL }}">Lab notebook</a><a href="{{ site.Params.github }}" rel="me">GitHub</a><a href="{{ site.Params.linkedin }}" rel="me">LinkedIn</a><a href="{{ site.Params.x }}" rel="me">X</a></span>
+  </footer>
+</body>
+</html>
