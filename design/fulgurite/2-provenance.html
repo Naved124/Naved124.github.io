@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:G;src:url(../../static/fonts/geist/geist-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:G;src:url(../../static/fonts/geist/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../../static/fonts/geist/geist-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:GM;src:url(../../static/fonts/geist/geist-mono-latin-400-normal.woff2)}
+
+html,body{margin:0;width:1200px;height:1200px;background:#0b1120;overflow:hidden}
+.w{padding:80px;font-family:G;color:#e8ecf3}
+.eb{color:#38bdf8;font-weight:600;font-size:26px;letter-spacing:2px}
+h1{margin:10px 0 48px;font-size:50px;font-weight:600;line-height:1.15;letter-spacing:-.5px}
+.b{border:2px solid #2a3448;background:#111a2e;border-radius:16px;padding:28px 36px}
+.l{font-weight:600;font-size:22px;letter-spacing:1.5px;color:#9aa6bb;display:flex;justify-content:space-between;gap:24px}
+.l small{font-weight:400;letter-spacing:0;font-size:20px;color:#7d889c;text-align:right}
+.m{font-family:GM;font-size:22px;margin-top:16px;line-height:1.75;white-space:pre}
+.t{font-size:25px;margin-top:14px;line-height:1.4}.t small{display:block;font-size:20px;margin-top:6px;opacity:.85}
+.arrow{height:50px;display:flex;justify-content:center;align-items:center;color:#8a96ab;font-size:30px}
+.gap{height:22px}
+.blue{border-color:#0ea5e9;background:#0f2a3a}.blue .l{color:#7dd3fc}
+.green{border-color:#34d399;background:#0f2f23}.green .l{color:#6ee7b7}
+.amb{border-color:#f59e0b;background:#2a1f0b}.amb .l{color:#fbbf24}.amb small{color:#fcd34d}
+.c{color:#4ade80}.s{color:#7dd3fc}.wk{color:#fbbf24}.d{color:#7d889c}.x{color:#f87171}
+
+code{font-family:GM;font-size:.92em}</style></head><body><div class="w">
+<div class="eb">FULGURITE · PART 2</div><h1>Every answer says<br>which bytes it came from</h1><div class="b blue"><div class="l">FULG INFO /BIN/TRUE<small>real output, abridged</small></div><div class="m">Type    PIE executable  (e_type DYN)  <span class="s">@0x10..0x11</span>
+Entry   0x2590                        <span class="s">@0x18..0x1f</span>
+NX      yes  PT_GNU_STACK flags RW-   <span class="s">@0x31c..0x31f</span></div></div><div class="arrow">↓</div><div class="b plain"><div class="l">CHECKED AGAINST<small>on every test run</small></div><div class="m">ELF   readelf, checksec      <span class="c">relocations 4,936 / 4,936</span>
+PE    llvm-readobj, objdump  <span class="c">62 files</span>
+bad   hostile + mutated      <span class="c">load or fail cleanly</span></div></div><div class="arrow">↓</div><div class="b amb"><div class="l">THE BUG MY MACHINE COULDN'T SHOW<small></small></div><div class="t">A retained section is <code>R</code> on a GNU file and <code>o</code> on a System V one. Fulgurite always printed <code>R</code>.<small>No file on my machine had one. Ubuntu's /bin/cat does, so CI caught it.</small></div></div></div></body></html>

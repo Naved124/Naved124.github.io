@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Fulgurite post images: link-preview cards (1200x630) and in-post diagrams
+(1200x1200), in the site's look (Geist, dark palette).
+
+    python3 -I design/fulgurite/make.py            # every image
+    python3 -I design/fulgurite/make.py 3          # part 3 only
+
+Writes design/fulgurite/<n>-card.html and <n>-<name>.html, then renders each
+with headless Brave into static/images/fulgurite-<n>-card.png and
+fulgurite-<n>-<name>.png. 1-confidence.html is hand-written and only rendered.
+"""
+import html
+import pathlib
+import subprocess
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+SITE = HERE.parent.parent
+IMAGES = SITE / "static" / "images"
+FONTS = "../../static/fonts/geist"
+BROWSER = "brave"
+
+FACES = f"""
+@font-face{{font-family:G;src:url({FONTS}/geist-sans-latin-400-normal.woff2);font-weight:400}}
+@font-face{{font-family:G;src:url({FONTS}/geist-sans-latin-500-normal.woff2);font-weight:500}}
+@font-face{{font-family:G;src:url({FONTS}/geist-sans-latin-600-normal.woff2);font-weight:600}}
+@font-face{{font-family:GM;src:url({FONTS}/geist-mono-latin-400-normal.woff2)}}
+"""
+
+# Card: headline, then results lines (s = ok or warn, k = what, v = value).
+CARDS = {
+    1: ("A disassembler that admits<br>when it's guessing", [
+        ("ok", "every claim", "confidence + evidence"),
+        ("warn", "code vs data", "undecidable"),
+        ("ok", "ships only if", "≥ best tool measured"),
+        ("warn", "weaker on", "decompiler polish"),
+    ]),
+    2: ("Reading ELF and PE<br>the way the OS does", [
+        ("ok", "relocations vs readelf", "4,936, 34 files"),
+        ("ok", "PE vs llvm-readobj", "62 files"),
+        ("ok", "named anomalies", "80 ELF, 96 PE"),
+        ("warn", "flag-letter bug", "found by CI, not me"),
+    ]),
+    3: ("I didn't write the ARM64<br>decoder, I generated it", [
+        ("ok", "encodings", "4,393"),
+        ("ok", "words compared", "all 2³²"),
+        ("warn", "unexplained, first pass", "4,357 → 0"),
+        ("warn", "newer than the spec", "37 left out"),
+    ]),
+    4: ("Not grading<br>my own homework", [
+        ("ok", "x86 vs objdump", "4,996,181 insns"),
+        ("ok", "unwind vs readelf", "265,111 FDEs"),
+        ("ok", "xrefs vs the linker", "10 builds, 0 wrong"),
+        ("warn", "first oracle", "froze my machine"),
+    ]),
+    5: ("A claim can't exist<br>without its evidence", [
+        ("ok", "glibc functions found", "99.91%"),
+        ("ok", "no-return precision", "99.44% → 100%"),
+        ("warn", "rules I threw away", "5, measured wrong"),
+        ("warn", "unresolved jumps", "561 → 260"),
+    ]),
+    6: ("Going open source<br>as a company of one", [
+        ("ok", "licence", "Apache-2.0"),
+        ("ok", "into main", "PR, signed, 3 checks"),
+        ("ok", "releases", "signed tags + DOI"),
+        ("warn", "first release", "waits for a benchmark"),
+    ]),
+}
+
+
+def card(n):
+    title, rows = CARDS[n]
+    lines = "".join(
+        f'<div class="r"><span class="{s}">{"✓" if s == "ok" else "!"}</span>'
+        f'<span class="k">{html.escape(k)}</span><span class="v {s}v">{html.escape(v)}</span></div>'
+        for s, k, v in rows)
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{FACES}
+html,body{{margin:0;width:1200px;height:630px;background:#0b0b0c;overflow:hidden}}
+.w{{position:absolute;inset:0;padding:56px 73px;font-family:G}}
+.top{{display:flex;justify-content:space-between;font-size:21px;color:#8b8b90}}
+h1{{position:absolute;top:205px;left:73px;margin:0;font-weight:500;font-size:58px;line-height:1.12;color:#f2f2f2;letter-spacing:-.5px;max-width:1050px}}
+.res{{position:absolute;left:73px;right:73px;top:484px;border-top:1px solid #1f2023;padding-top:18px;display:grid;grid-template-columns:1fr 1fr;column-gap:52px;row-gap:14px;font-family:GM;font-size:19px}}
+.r{{display:flex;gap:14px;white-space:nowrap}}.k{{color:#8b8b90}}.v{{margin-left:auto;color:#f2f2f2}}
+.ok{{color:#4fbf7f}}.warn{{color:#f0a63c}}.okv{{color:#f2f2f2}}.warnv{{color:#f0a63c}}
+</style></head><body><div class="w">
+<div class="top"><span>navedkhan.dev</span><span>Fulgurite, part {n}</span></div>
+<h1>{title}</h1><div class="res">{lines}</div></div></body></html>"""
+
+
+# Diagram: eyebrow, title, then boxes (style, label, note, body html).
+DIAGRAM_CSS = """
+html,body{margin:0;width:1200px;height:1200px;background:#0b1120;overflow:hidden}
+.w{padding:80px;font-family:G;color:#e8ecf3}
+.eb{color:#38bdf8;font-weight:600;font-size:26px;letter-spacing:2px}
+h1{margin:10px 0 48px;font-size:50px;font-weight:600;line-height:1.15;letter-spacing:-.5px}
+.b{border:2px solid #2a3448;background:#111a2e;border-radius:16px;padding:28px 36px}
+.l{font-weight:600;font-size:22px;letter-spacing:1.5px;color:#9aa6bb;display:flex;justify-content:space-between;gap:24px}
+.l small{font-weight:400;letter-spacing:0;font-size:20px;color:#7d889c;text-align:right}
+.m{font-family:GM;font-size:22px;margin-top:16px;line-height:1.75;white-space:pre}
+.t{font-size:25px;margin-top:14px;line-height:1.4}.t small{display:block;font-size:20px;margin-top:6px;opacity:.85}
+.arrow{height:50px;display:flex;justify-content:center;align-items:center;color:#8a96ab;font-size:30px}
+.gap{height:22px}
+.blue{border-color:#0ea5e9;background:#0f2a3a}.blue .l{color:#7dd3fc}
+.green{border-color:#34d399;background:#0f2f23}.green .l{color:#6ee7b7}
+.amb{border-color:#f59e0b;background:#2a1f0b}.amb .l{color:#fbbf24}.amb small{color:#fcd34d}
+.c{color:#4ade80}.s{color:#7dd3fc}.wk{color:#fbbf24}.d{color:#7d889c}.x{color:#f87171}
+"""
+
+DIAGRAMS = {
+    2: ("provenance", "Every answer says<br>which bytes it came from", [
+        ("blue", "FULG INFO /BIN/TRUE", "real output, abridged",
+         'm', 'Type    PIE executable  (e_type DYN)  <span class="s">@0x10..0x11</span>\n'
+              'Entry   0x2590                        <span class="s">@0x18..0x1f</span>\n'
+              'NX      yes  PT_GNU_STACK flags RW-   <span class="s">@0x31c..0x31f</span>'),
+        ("arrow",),
+        ("plain", "CHECKED AGAINST", "on every test run",
+         'm', 'ELF   readelf, checksec      <span class="c">relocations 4,936 / 4,936</span>\n'
+              'PE    llvm-readobj, objdump  <span class="c">62 files</span>\n'
+              'bad   hostile + mutated      <span class="c">load or fail cleanly</span>'),
+        ("arrow",),
+        ("amb", "THE BUG MY MACHINE COULDN'T SHOW", "",
+         't', 'A retained section is <code>R</code> on a GNU file and <code>o</code> on a System V one. '
+              'Fulgurite always printed <code>R</code>.'
+              '<small>No file on my machine had one. Ubuntu\'s /bin/cat does, so CI caught it.</small>'),
+    ]),
+    3: ("generated", "The ARM64 decoder<br>is generated, then checked", [
+        ("plain", "ARM'S MACHINE-READABLE SPECIFICATION", "JSON and the A64 XML",
+         'm', 'encodings, fields, aliases, decode pseudocode'),
+        ("arrow",),
+        ("blue", "TOOLS/ARM64/GEN.PY", "writes Rust tables",
+         'm', '<span class="c">4,393</span> encodings   <span class="c">314</span> aliases\n'
+              '<span class="c">1,800</span> UNDEFINED / UNPREDICTABLE checks'),
+        ("arrow",),
+        ("green", "EVERY 32-BIT WORD", "4,294,967,296 words",
+         'm', 'compared with LLVM 23 and GNU binutils 2.47\n'
+              '99.70%  same text, or both invalid\n'
+              'rest    in a category checked against the spec'),
+        ("arrow",),
+        ("amb", "WHAT IT FOUND", "",
+         't', '4,357 words nothing explained: real bugs, all fixed, then 0.'
+              '<small>Encodings newer than the spec (37) are left out, not guessed.</small>'),
+    ]),
+    4: ("oracles", "Every piece is compared<br>with a tool people trust", [
+        ("plain", "WHAT", "AGAINST · HOW MUCH",
+         'm', 'ELF loader     readelf, checksec   <span class="c">4,936 relocations</span>\n'
+              'PE loader      llvm-readobj        <span class="c">62 files</span>\n'
+              'x86 decoder    objdump             <span class="c">4,996,181 instructions</span>\n'
+              'ARM64 decoder  LLVM, binutils      <span class="c">all 2³² words</span>\n'
+              'unwind tables  readelf             <span class="c">265,111 FDEs</span>\n'
+              'xrefs          the linker\'s record <span class="c">10 builds</span>'),
+        ("arrow",),
+        ("blue", "THE RULE", "",
+         't', 'Every difference is either explained and listed, or it is a failure.'
+              '<small>Where objdump and the CPU disagree, Fulgurite follows the CPU, and only those documented cases pass.</small>'),
+        ("arrow",),
+        ("amb", "THE FIRST ORACLE", "",
+         't', 'Held all of objdump\'s output in memory: several GB on a 172 MB library, and my machine froze.'
+              '<small>Now streamed, line by line: 94 MB peak.</small>'),
+    ]),
+    5: ("facts", "A claim can't exist<br>without its evidence", [
+        ("blue", "ONE FACT", "fulg functions --json, stripped /bin/true",
+         'm', 'claim       a function starts at 0x25f0\n'
+              'status      inferred\n'
+              'confidence  <span class="wk">0.76, weak</span>\n'
+              'found by    cfg.tailcalls\n'
+              'evidence    jump from 0x2684 in the function\n'
+              '            at 0x2680 leaves it'),
+        ("arrow",),
+        ("plain", "WHAT FOLLOWS FROM THAT", "",
+         't', 'Change an input and only what depends on it is recomputed. '
+              'Reject a claim and it stays rejected.'),
+        ("gap",),
+        ("amb", "RULES I MEASURED AND THREW AWAY", "5",
+         'm', '<span class="x">✗</span> an FDE reached by a jump is a split-off part\n'
+              '<span class="x">✗</span> a jump out of the caller\'s FDE is a tail call\n'
+              '<span class="x">✗</span> a backward jump before the entry is a tail call\n'
+              '<span class="x">✗</span> a thunk is at most two instructions\n'
+              '<span class="x">✗</span> any lea of code is a function pointer'),
+    ]),
+    6: ("workflow", "How a change reaches main", [
+        ("plain", "A BRANCH", "type/short-description",
+         'm', 'fix/readelf-flags   docs/repo-url   ci/pr-bot'),
+        ("arrow",),
+        ("blue", "A PULL REQUEST, THREE REQUIRED CHECKS", "",
+         'm', '<span class="c">✓</span> fmt, clippy, test, layers\n'
+              '<span class="c">✓</span> minimum supported Rust (1.88)\n'
+              '<span class="c">✓</span> branch name and attribution'),
+        ("arrow",),
+        ("green", "SQUASH AND MERGE", "",
+         't', 'One signed commit per change, linear history, no force-push.'
+              '<small>Release tags (v*) can never be moved or deleted.</small>'),
+        ("arrow",),
+        ("amb", "v0.1.0", "not yet",
+         't', 'Ships when one specific job is declared, and benchmarked against existing tools.'
+              '<small>Signed binaries, archived with a DOI on Zenodo.</small>'),
+    ]),
+}
+
+
+def diagram(n):
+    name, title, boxes = DIAGRAMS[n]
+    out = []
+    for b in boxes:
+        if b[0] in ("arrow", "gap"):
+            out.append('<div class="arrow">↓</div>' if b[0] == "arrow" else '<div class="gap"></div>')
+            continue
+        style, label, note, kind, body = b
+        out.append(f'<div class="b {style}"><div class="l">{label}<small>{note}</small></div>'
+                   f'<div class="{kind}">{body}</div></div>')
+    return name, f"""<!doctype html><html><head><meta charset="utf-8"><style>{FACES}{DIAGRAM_CSS}
+code{{font-family:GM;font-size:.92em}}</style></head><body><div class="w">
+<div class="eb">FULGURITE · PART {n}</div><h1>{title}</h1>{''.join(out)}</div></body></html>"""
+
+
+def render(src, png, h):
+    subprocess.run([BROWSER, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                    "--allow-file-access-from-files", "--force-device-scale-factor=1",
+                    f"--window-size=1200,{h}", f"--screenshot={png}", src.as_uri()],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print(png.name)
+
+
+def main():
+    parts = [int(a) for a in sys.argv[1:]] or sorted(CARDS)
+    for n in parts:
+        src = HERE / f"{n}-card.html"
+        src.write_text(card(n))
+        render(src, IMAGES / f"fulgurite-{n}-card.png", 630)
+        if n in DIAGRAMS:
+            name, page = diagram(n)
+            src = HERE / f"{n}-{name}.html"
+            src.write_text(page)
+        else:
+            name, src = "confidence", HERE / "1-confidence.html"
+        render(src, IMAGES / f"fulgurite-{n}-{name}.png", 1200)
+
+
+if __name__ == "__main__":
+    main()

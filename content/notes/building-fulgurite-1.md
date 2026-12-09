@@ -10,6 +10,12 @@ tags:
   - rust
 description: "Why I'm building a disassembler and decompiler when IDA, Ghidra and Binary Ninja exist: every claim it makes carries how sure it is and why, what I struck off my own list as not new, where it will be weaker, and the rule that a release doesn't ship below the best tool measured."
 image: images/fulgurite-1-card.png
+results_where: "the rules, before any code"
+results:
+  - {s: ok, k: "every claim", v: "confidence + evidence"}
+  - {s: ok, k: "ships only if", v: "≥ best tool measured"}
+  - {s: warn, k: "code vs data", v: "undecidable"}
+  - {s: warn, k: "weaker on", v: "decompiler polish"}
 ---
 
 ![The usual function list next to fulg functions on a stripped /bin/true: the entry point is certain, a function the unwind tables describe is strong, one only reached by a jump is weak](/images/fulgurite-1-confidence.png)
