@@ -8,6 +8,8 @@
         {{- range site.Menus.main }}
         {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
         {{- with .Page }}{{ if or (eq $current .) ($current.IsDescendant .) }}{{ $active = true }}{{ end }}{{ end }}
+        {{- /* a project's notebook page, /notes/<series>/, belongs to the Notebook */}}
+        {{- if and (eq $current.Kind "term") (eq $current.Data.Plural "series") .Page (eq .Page.Section "notes") }}{{ $active = true }}{{ end }}
         {{- /* a section with no posts yet stays out of the menu */}}
         {{- if not (and .Page (eq .Page.Kind "section") (eq (len .Page.RegularPages) 0)) }}
         <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>

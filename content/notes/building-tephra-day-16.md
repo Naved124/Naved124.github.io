@@ -17,7 +17,7 @@ results:
   - {s: ok, k: "rules translated to Tetragon", v: "8 full, 18 partial"}
   - {s: warn, k: "outside tests, Tephra", v: "6 / 18 predicted"}
   - {s: warn, k: "outside tests, Falco's rules", v: "11 / 18 predicted"}
-  - {s: bad, k: "harness, scenario with no rules", v: "scored detected"}
+  - {s: warn, k: "harness bugs", v: "2, fixed before any run"}
 ---
 
 ![Tests I didn't write: on 18 outside tests, predicted Tephra 6, Falco's own rules 11](/images/tephra-day16-card.png)

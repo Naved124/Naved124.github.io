@@ -277,3 +277,12 @@ code, pre { font-family: var(--mono); }
   .rows div { grid-template-columns: 1fr; gap: 2px; }
   .rows dd { font-size: 16.5px; }
 }
+
+/* Notebook: a project's heading opens its page with every entry */
+.group-head h2 a.group-link { text-decoration: none; color: inherit; }
+.group-head h2 a.group-link:hover { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.crumb { margin: 0 0 12px; font-size: 14px; }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--fg); }
+.crumb a::before { content: "← "; }
+.page-meta { margin: 14px 0 0; font-size: 14px; color: var(--muted); }

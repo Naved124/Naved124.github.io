@@ -45,6 +45,13 @@ titleCaseStyle = "none"   # keep tags lowercase (#web, not #Web)
 
 [taxonomies]
   tag = "tags"
+  series = "series"   # one page per project at /notes/<series>/, from front matter `series`
+
+[permalinks]
+  [permalinks.term]
+    series = "/notes/:slug/"
+  [permalinks.taxonomy]
+    series = "/notes/projects/"
 
 [markup]
   [markup.highlight]

@@ -1,4 +1,23 @@
 {{ define "main" }}
+{{- if and (eq .Kind "term") (eq .Data.Plural "series") }}
+  {{- /* A project's page, /notes/<series>/: every entry of that project. */}}
+  {{- $term := .Data.Term }}
+  {{- $proj := dict "name" .Title "line" "" }}
+  {{- range hugo.Data.projects }}{{ if eq .series $term }}{{ $proj = . }}{{ end }}{{ end }}
+  {{- $n := len .Pages }}
+<header class="page-head">
+  <p class="crumb"><a href="{{ "notes/" | relURL }}">Notebook</a></p>
+  <h1>{{ $proj.name }}</h1>
+  {{ with $proj.line }}<div class="lead"><p>{{ . }}</p></div>{{ end }}
+  <p class="page-meta">{{ $n }} {{ cond (eq $n 1) "entry" "entries" }}{{ with $proj.repo }} · <a href="{{ . }}">code</a>{{ end }}</p>
+</header>
+  {{ partial "notebook-groups.html" (dict "limit" 0 "only" $term) }}
+{{- else if and (eq .Kind "taxonomy") (eq .Data.Plural "series") }}
+<header class="page-head">
+  <h1>Projects in the notebook</h1>
+</header>
+  {{ partial "notebook-groups.html" (dict "limit" 2) }}
+{{- else }}
 <header class="page-head">
   <h1>{{ if eq .Kind "term" }}#{{ .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
   {{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
@@ -10,8 +29,9 @@
     {{ else }}<li class="empty">No tags yet.</li>{{ end }}
   </ul>
 {{ else if and (eq .Kind "section") (eq .Section "notes") }}
-  {{ partial "notebook-groups.html" (dict "limit" 0) }}
+  {{ partial "notebook-groups.html" (dict "limit" 2) }}
 {{ else }}
   {{ partial "post-list.html" (dict "pages" .Pages) }}
 {{ end }}
+{{- end }}
 {{ end }}
