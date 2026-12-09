@@ -31,7 +31,7 @@
   lang: Rust
   state: M1 nearly done
   links:
-    - { label: Code, url: "https://github.com/Naved124/fulgurite" }
+    - { label: Code, url: "https://github.com/fulgurite-sec/fulgurite" }
   results_where: tests and fuzzing
   results:
     - { s: ok, k: architectures, v: "x86-64, ARM64" }

@@ -14,7 +14,7 @@
   what: A disassembler and decompiler that attaches a confidence and its evidence to every claim it makes.
   lang: Rust
   state: in development
-  repo: https://github.com/Naved124/fulgurite
+  repo: https://github.com/fulgurite-sec/fulgurite
   series: fulgurite
 - name: reconforge
   line: recon to report, without leaving the scope.

@@ -2,7 +2,7 @@
 title: "Building fulgurite, part 1: a disassembler that admits when it's guessing"
 date: 2026-12-09
 series: fulgurite
-draft: true
+draft: false
 tags:
   - reverse-engineering
   - binary-analysis
