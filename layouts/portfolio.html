@@ -115,13 +115,13 @@
     <dl class="nums">
       <div><dt>2</dt><dd>architectures, x86-64 and ARM64</dd></div>
       <div><dt>2<sup>32</sup></dt><dd>ARM64 instruction words checked against LLVM</dd></div>
-      <div><dt>4</dt><dd>fuzz targets</dd></div>
-      <div class="miss"><dt>4 tools</dt><dd>function recovery benchmark against Ghidra, Binary Ninja, angr and rizin, results pending</dd></div>
+      <div><dt>99.96%</dt><dd>of functions found on gcc and clang -O2, best of 5 tools, at 99.99% precision</dd></div>
+      <div class="miss"><dt>66–72%</dt><dd>found without unwind tables, where Binary Ninja and angr find 95–99%</dd></div>
     </dl>
     <ul class="built">
       {{- range $fulg.built }}<li>{{ . }}</li>{{ end }}
     </ul>
-    <p class="links">{{ range $fulg.links }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}<span>Rust</span></p>
+    <p class="links">{{ range $fulg.links }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}<span>Rust, {{ $fulg.state }}</span></p>
   </div>
 </section>
 

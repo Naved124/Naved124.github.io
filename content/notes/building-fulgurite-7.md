@@ -206,8 +206,8 @@ measured here.
 - **Why Ghidra and rizin miss what they miss** isn't broken down function by function. What is
   measured is that their recall doesn't change with unwind tables.
 - **I built the benchmark,** for a tool I also built. That can't be fully avoided, so everything
-  needed to rerun it is public: the corpus script with its checksums, every tool's lists, and the
-  scorer.
+  needed to rerun it is public: the corpus script with its checksums, the tool versions and
+  settings, every binary's counts for every tool, and the scorer.
 
 ## Next
 
@@ -215,8 +215,11 @@ The losses decide the order. First, finding functions without unwind tables, whi
 and angr show can be done, without giving up the precision that makes Fulgurite's answers worth
 trusting. Then Go's uncalled methods, and 32-bit Windows.
 
-Before that, the first release. Version 0.1.0 will claim exactly what this part measured,
-function recovery on gcc and clang `-O2`, and ship with this benchmark and its losses in the
-repository, signed binaries, and a DOI.
+Before any of that, the first release. [Version 0.1.0](https://github.com/fulgurite-sec/fulgurite/releases/tag/v0.1.0)
+is out. It claims exactly what this part measured, function recovery on gcc and clang `-O2`, and
+ships with this benchmark and its losses in the
+[repository](https://github.com/fulgurite-sec/fulgurite/tree/v0.1.0/docs/benchmark/v0.1.0), signed
+binaries for Linux, macOS and Windows, and a DOI:
+[10.5281/zenodo.25066194](https://doi.org/10.5281/zenodo.25066194).
 
 The code and the measurement scripts: [github.com/fulgurite-sec/fulgurite](https://github.com/fulgurite-sec/fulgurite).

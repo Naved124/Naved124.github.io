@@ -29,16 +29,19 @@
   name: Fulgurite
   what: A disassembler that shows how sure it is. It loads ELF and PE, disassembles x86-64 and ARM64 and recovers functions; every claim carries a confidence and its evidence, any line can answer "why does it say this?", and a rejected guess stays rejected.
   lang: Rust
-  state: v0.1.0 in progress
+  state: v0.1.0
   links:
     - { label: Code, url: "https://github.com/fulgurite-sec/fulgurite" }
-  results_where: tests and fuzzing
+    - { label: Release, url: "https://github.com/fulgurite-sec/fulgurite/releases/tag/v0.1.0" }
+    - { label: Benchmark, url: "https://github.com/fulgurite-sec/fulgurite/tree/v0.1.0/docs/benchmark/v0.1.0" }
+    - { label: DOI, url: "https://doi.org/10.5281/zenodo.25066194" }
+  results_where: 4,154 binaries, against Binary Ninja, Ghidra, angr and rizin
   results:
-    - { s: ok, k: architectures, v: "x86-64, ARM64" }
-    - { s: ok, k: file formats, v: "ELF, PE" }
+    - { s: ok, k: "gcc and clang -O2, functions found", v: "99.96%, best of 5" }
+    - { s: ok, k: "all binaries, precision", v: "99.09%, best of 5" }
     - { s: ok, k: checked against, v: "readelf, objdump, llvm-mc" }
-    - { s: ok, k: fuzz targets, v: "4" }
-    - { s: warn, k: "function recovery vs Ghidra, Binary Ninja, angr, rizin", v: "results pending" }
+    - { s: warn, k: "without unwind tables, functions found", v: "66–72%" }
+    - { s: warn, k: "Go and 32-bit Windows", v: "behind other tools" }
   built:
     - The ARM64 decoder is generated from Arm's machine-readable specification, not written by hand.
     - Recovers functions from control flow, jump tables and PLT stubs, and builds cross-references.

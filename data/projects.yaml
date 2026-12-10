@@ -13,7 +13,7 @@
   line: a disassembler that admits when it's guessing.
   what: A disassembler that attaches a confidence and its evidence to every claim it makes.
   lang: Rust
-  state: in development
+  state: v0.1.0
   repo: https://github.com/fulgurite-sec/fulgurite
   series: fulgurite
 - name: reconforge
