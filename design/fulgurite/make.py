@@ -71,6 +71,12 @@ CARDS = {
         ("warn", "no unwind tables", "66–72% recall"),
         ("warn", "Go binaries", "89–91% recall"),
     ]),
+    8: ("Shipping 0.1.0, and the DOI<br>I almost minted for a test", [
+        ("ok", "builds, each run", "5 systems"),
+        ("ok", "downloads verified", "5 of 5, 3 checks"),
+        ("ok", "archived", "DOI on Zenodo"),
+        ("warn", "macOS, Windows signing", "not yet"),
+    ]),
 }
 
 
@@ -219,6 +225,25 @@ DIAGRAMS = {
          'm', 'no unwind tables   <span class="wk">66–72%</span>  others up to 99%\n'
               'Go                 <span class="wk">89–91%</span>  others up to 100%\n'
               '32-bit Windows     <span class="wk">91% · 76%</span> precision lowest'),
+    ]),
+    8: ("release", "From a tag to a citable release", [
+        ("plain", "CHECK", "git tag -s v0.1.0",
+         't', 'The tag matches the code\'s version; the changelog section becomes the notes.'),
+        ("arrow",),
+        ("blue", "FIVE BUILDS", "each run where it was built",
+         'm', '<span class="c">✓</span> linux x86-64, static     ubuntu x86-64\n'
+              '<span class="c">✓</span> linux aarch64, static    ubuntu arm\n'
+              '<span class="c">✓</span> macos apple silicon      macos arm\n'
+              '<span class="c">✓</span> macos intel              macos intel\n'
+              '<span class="c">✓</span> windows x86-64           windows server'),
+        ("arrow",),
+        ("green", "SIGN AND PUBLISH", "only if all five passed",
+         'm', 'SHA256SUMS       checksums\n'
+              '.sigstore.json   cosign, no key: release.yml @ v0.1.0\n'
+              'attestation      which run, which commit'),
+        ("arrow",),
+        ("amb", "ZENODO", "archives every published release",
+         't', 'DOI 10.5281/zenodo.25066194, permanent. Pre-releases count too.'),
     ]),
 }
 
