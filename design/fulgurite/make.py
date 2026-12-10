@@ -65,6 +65,12 @@ CARDS = {
         ("ok", "releases", "signed tags + DOI"),
         ("warn", "first release", "waits for a benchmark"),
     ]),
+    7: ("Measured against four<br>other tools, fairly", [
+        ("ok", "M1 gate, recall", "99.96%, best of 5"),
+        ("ok", "M1 gate, precision", "99.99%"),
+        ("warn", "no unwind tables", "66–72% recall"),
+        ("warn", "Go binaries", "89–91% recall"),
+    ]),
 }
 
 
@@ -193,6 +199,26 @@ DIAGRAMS = {
         ("amb", "v0.1.0", "not yet",
          't', 'Ships when one specific job is declared, and benchmarked against existing tools.'
               '<small>Signed binaries, archived with a DOI on Zenodo.</small>'),
+    ]),
+    7: ("results", "Function starts found,<br>4,154 binaries", [
+        ("blue", "ALL BINARIES", "recall · precision",
+         'm', 'fulgurite     <span class="c">98.17%</span>   <span class="c">99.09%</span>\n'
+              'binary ninja  97.69%   91.94%\n'
+              'angr          <span class="c">98.52%</span>   72.33%\n'
+              'ghidra        63.42%   98.09%\n'
+              'rizin         57.20%   97.30%'),
+        ("gap",),
+        ("green", "M1 GATE: GCC AND CLANG -O2", "308 binaries",
+         'm', 'fulgurite     <span class="c">99.96%</span>   99.99%\n'
+              'binary ninja  97.38%   94.30%\n'
+              'angr          99.35%   88.54%\n'
+              'ghidra        49.81%   96.97%\n'
+              'rizin         48.36%   <span class="c">100.00%</span>'),
+        ("gap",),
+        ("amb", "WHERE FULGURITE LOSES", "",
+         'm', 'no unwind tables   <span class="wk">66–72%</span>  others up to 99%\n'
+              'Go                 <span class="wk">89–91%</span>  others up to 100%\n'
+              '32-bit Windows     <span class="wk">91% · 76%</span> precision lowest'),
     ]),
 }
 
