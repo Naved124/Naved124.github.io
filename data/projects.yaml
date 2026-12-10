@@ -10,8 +10,8 @@
   repo: https://github.com/tephrasec/tephra
   series: tephra
 - name: Fulgurite
-  line: a decompiler that admits when it's guessing.
-  what: A disassembler and decompiler that attaches a confidence and its evidence to every claim it makes.
+  line: a disassembler that admits when it's guessing.
+  what: A disassembler that attaches a confidence and its evidence to every claim it makes.
   lang: Rust
   state: in development
   repo: https://github.com/fulgurite-sec/fulgurite

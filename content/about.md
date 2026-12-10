@@ -2,10 +2,10 @@
 title: "About"
 layout: about
 toc: false
-description: "MD Naved Raja Khan: security researcher and systems programmer. Builds detection tools, attacks them, and writes down what got through."
+description: "MD Naved Raja Khan: security researcher and systems programmer. Finds vulnerabilities, builds security tools, and publishes what they still miss."
 lines:
   - "I'm Naved."
-  - "I build security tools <span>and then try to break them.</span>"
+  - "I find bugs <span>and build the tools to find more.</span>"
 last: "Powered by segfaults, Spotify and seinen."
 rows:
   - k: Who
@@ -13,7 +13,7 @@ rows:
   - k: Breaks
     v: "6 high-severity vulnerabilities reported in AI model-serving infrastructure (Xinference and BentoML), each with a tested proof of concept. In coordinated disclosure; write-ups land in [Bugs](/bugs/) once the fixes ship."
   - k: Builds
-    v: "[Tephra](https://github.com/tephrasec/tephra), an eBPF threat sensor for Kubernetes I attack with my own evasion harness. [Fulgurite](https://github.com/fulgurite-sec/fulgurite), a decompiler that admits when it's guessing. [logsift](https://github.com/Naved124/logsift), [sentinel-detections](https://github.com/Naved124/sentinel-detections) and [reconforge](https://github.com/Naved124/reconforge) for the jobs in between."
+    v: "[Tephra](https://github.com/tephrasec/tephra), an eBPF threat sensor for Kubernetes I attack with my own evasion harness. [Fulgurite](https://github.com/fulgurite-sec/fulgurite), a disassembler that admits when it's guessing. [logsift](https://github.com/Naved124/logsift), [sentinel-detections](https://github.com/Naved124/sentinel-detections) and [reconforge](https://github.com/Naved124/reconforge) for the jobs in between."
   - k: Practises
     v: "Hack The Box, Skilled rank. The fastest way to find a detection rule's blind spot is to think like the person avoiding it."
   - k: Runs on

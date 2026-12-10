@@ -27,9 +27,9 @@
 
 - id: fulgurite
   name: Fulgurite
-  what: A disassembler and decompiler that shows how sure it is. Every claim carries a confidence and its evidence, any line can answer "why does it say this?", and a rejected guess stays rejected.
+  what: A disassembler that shows how sure it is. It loads ELF and PE, disassembles x86-64 and ARM64 and recovers functions; every claim carries a confidence and its evidence, any line can answer "why does it say this?", and a rejected guess stays rejected.
   lang: Rust
-  state: M1 nearly done
+  state: v0.1.0 in progress
   links:
     - { label: Code, url: "https://github.com/fulgurite-sec/fulgurite" }
   results_where: tests and fuzzing
@@ -38,7 +38,7 @@
     - { s: ok, k: file formats, v: "ELF, PE" }
     - { s: ok, k: checked against, v: "readelf, objdump, llvm-mc" }
     - { s: ok, k: fuzz targets, v: "4" }
-    - { s: warn, k: function recovery vs IDA, v: "not measured yet" }
+    - { s: warn, k: "function recovery vs Ghidra, Binary Ninja, angr, rizin", v: "results pending" }
   built:
     - The ARM64 decoder is generated from Arm's machine-readable specification, not written by hand.
     - Recovers functions from control flow, jump tables and PLT stubs, and builds cross-references.

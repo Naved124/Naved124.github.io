@@ -58,8 +58,8 @@
 <section class="first" aria-label="Introduction">
   <ul class="facts">
     <li>Found {{ $vulns }} high-severity vulnerabilities in AI infrastructure.</li>
-    <li>Built a kernel threat sensor, <span>then attacked it 27 times.</span></li>
-    <li>Writing a decompiler <span>that admits when it's guessing.</span></li>
+    <li>Built a kernel threat sensor <span>and published the 4 attacks that beat it.</span></li>
+    <li>Building a disassembler <span>that admits when it's guessing.</span></li>
     <li class="last">Still an undergraduate.</li>
   </ul>
   <div class="sign">
@@ -92,7 +92,7 @@
 </section>
 
 <section class="claim" id="systems" aria-labelledby="c2">
-  <h2 id="c2">Built a kernel threat sensor, <span>then attacked it 27 times.</span></h2>
+  <h2 id="c2">Built a kernel threat sensor <span>and published the 4 attacks that beat it.</span></h2>
   <div class="proof">
     <p class="lead"><strong>Tephra</strong> is runtime threat detection for Kubernetes. fentry, tracepoint and LSM probes watch the kernel; an agent in Go ties every event to its pod and runs the rules. Then a harness of 27 evasion techniques tries to get past it.</p>
     <dl class="nums">
@@ -109,14 +109,14 @@
 </section>
 
 <section class="claim" aria-labelledby="c3">
-  <h2 id="c3">Writing a decompiler <span>that admits when it's guessing.</span></h2>
+  <h2 id="c3">Building a disassembler <span>that admits when it's guessing.</span></h2>
   <div class="proof">
-    <p class="lead"><strong>Fulgurite</strong> attaches a confidence and its evidence to every claim it makes. Any line can answer "why does it say this?", all the way down to the bytes, and a guess you reject stays rejected.</p>
+    <p class="lead"><strong>Fulgurite</strong> loads ELF and PE files, disassembles x86-64 and ARM64, and recovers functions and cross-references. Every claim carries a confidence and its evidence, any line can answer "why does it say this?", all the way down to the bytes, and a guess you reject stays rejected.</p>
     <dl class="nums">
       <div><dt>2</dt><dd>architectures, x86-64 and ARM64</dd></div>
-      <div><dt>2</dt><dd>file formats, ELF and PE</dd></div>
+      <div><dt>2<sup>32</sup></dt><dd>ARM64 instruction words checked against LLVM</dd></div>
       <div><dt>4</dt><dd>fuzz targets</dd></div>
-      <div class="miss"><dt>M1</dt><dd>function recovery nearly done, not yet measured against IDA</dd></div>
+      <div class="miss"><dt>4 tools</dt><dd>function recovery benchmark against Ghidra, Binary Ninja, angr and rizin, results pending</dd></div>
     </dl>
     <ul class="built">
       {{- range $fulg.built }}<li>{{ . }}</li>{{ end }}
