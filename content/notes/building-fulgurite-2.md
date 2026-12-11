@@ -1,7 +1,8 @@
 ---
 title: "Building fulgurite, part 2: reading ELF and PE the way the OS does"
 series: fulgurite
-draft: true
+date: 2026-12-11T22:04:21+05:30
+draft: false
 tags:
   - reverse-engineering
   - binary-analysis
