@@ -1,7 +1,8 @@
 ---
 title: "Building fulgurite, part 3: I didn't write the ARM64 decoder, I generated it"
 series: fulgurite
-draft: true
+date: 2026-12-13T08:08:31+05:30
+draft: false
 tags:
   - reverse-engineering
   - arm64
