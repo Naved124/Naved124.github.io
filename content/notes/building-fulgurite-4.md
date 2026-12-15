@@ -1,7 +1,8 @@
 ---
 title: "Building fulgurite, part 4: not grading my own homework"
 series: fulgurite
-draft: true
+date: 2026-12-15T18:57:20+05:30
+draft: false
 tags:
   - reverse-engineering
   - testing
