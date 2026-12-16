@@ -1,7 +1,8 @@
 ---
 title: "Building fulgurite, part 5: a claim can't exist without its evidence"
 series: fulgurite
-draft: true
+date: 2026-12-16T23:23:30+05:30
+draft: false
 tags:
   - reverse-engineering
   - binary-analysis
