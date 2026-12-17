@@ -1,7 +1,8 @@
 ---
 title: "Building fulgurite, part 6: going open source as a company of one"
 series: fulgurite
-draft: true
+date: 2026-12-18T02:04:21+05:30
+draft: false
 tags:
   - open-source
   - github
