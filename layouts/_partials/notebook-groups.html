@@ -21,9 +21,15 @@
 {{- with where site.RegularPages "Section" "bugs" }}{{ $groups = $groups | append (dict "id" "bugs" "name" "Bugs" "line" "findings that were disclosed or cleared to share." "pages" .) }}{{ end }}
 
 {{- if $only }}{{ $groups = where $groups "id" $only }}{{ end }}
+{{- $ordered := slice }}
 {{- range $groups }}
-{{- $pages := sort .pages "Date" "desc" }}
-{{- if $pages }}
+  {{- if .pages }}
+    {{- $pages := sort .pages "Date" "desc" }}
+    {{- $ordered = $ordered | append (merge . (dict "pages" $pages "latest" (index $pages 0).Date.UnixNano)) }}
+  {{- end }}
+{{- end }}
+{{- range sort $ordered "latest" "desc" }}
+{{- $pages := .pages }}
 {{- $n := len $pages }}
 <section class="group" id="{{ .id }}" aria-labelledby="g-{{ .id }}">
   {{- if not $only }}
@@ -38,5 +44,4 @@
   <p class="more reveal"><a href="{{ .url | default (printf "notes/#%s" .id | relURL) }}">All {{ $n }} {{ .name }} entries &rarr;</a></p>
   {{- end }}
 </section>
-{{- end }}
 {{- end }}
