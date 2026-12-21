@@ -1,7 +1,8 @@
 ---
 title: "Building fulgurite, part 7: measuring it against four other tools, fairly"
 series: fulgurite
-draft: true
+date: 2026-12-21T09:51:40+05:30
+draft: false
 tags:
   - reverse-engineering
   - binary-analysis
