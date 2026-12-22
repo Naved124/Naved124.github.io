@@ -1,4 +1,4 @@
 ---
 title: "Bugs"
 ---
-Bug bounty updates and disclosed findings.
+Disclosed vulnerability reports and coordinated-disclosure write-ups, published once fixes ship.

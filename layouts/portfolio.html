@@ -71,7 +71,7 @@
 <section class="claim" id="disclosures" aria-labelledby="c1">
   <h2 id="c1">Found {{ $vulns }} high-severity vulnerabilities in AI infrastructure.</h2>
   <div class="proof">
-    <p class="lead">Model-serving frameworks put machine learning models on the network, often with far more access than anyone intended. Each finding was reported with a working, tested proof of concept.</p>
+    <p class="lead">Self-hosted AI stacks, from model-serving frameworks to multi-user LLM frontends, put models, API keys and host filesystems on the network with far more access than anyone intended. Each finding was reported with a working, tested proof of concept.</p>
     <table class="ledger">
       <thead><tr><th>Project</th><th>Findings</th><th>Severity</th><th>Proof of concept</th><th>Reported</th><th>Status</th></tr></thead>
       <tbody>
@@ -87,7 +87,7 @@
       {{- end }}
       </tbody>
     </table>
-    <p class="aside">Coordinated disclosure: details are published once the fixes ship.</p>
+    <p class="aside">Coordinated disclosure: write-ups land in <a href="{{ "bugs/" | relURL }}">Bugs</a> once the fixes ship.</p>
   </div>
 </section>
 

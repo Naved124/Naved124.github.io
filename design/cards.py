@@ -28,7 +28,7 @@ CARDS = {
         ("I build the tools ", "to find more."),
     ], "Every miss stays on the record."),
     "portfolio-card": ("navedkhan.dev / portfolio", "", [
-        ("Found 6 high-severity vulnerabilities in AI infrastructure.", ""),
+        ("Found 7 high-severity vulnerabilities in AI infrastructure.", ""),
         ("Built a kernel threat sensor ", "and published the 4 attacks that beat it."),
         ("Building a disassembler ", "that admits when it's guessing."),
     ], "Still an undergraduate."),

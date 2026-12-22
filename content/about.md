@@ -11,7 +11,7 @@ rows:
   - k: Who
     v: "MD Naved Raja Khan. Security researcher and systems programmer, B.Tech CSE student graduating in 2027, India."
   - k: Breaks
-    v: "6 high-severity vulnerabilities reported in AI model-serving infrastructure (Xinference and BentoML), each with a tested proof of concept. In coordinated disclosure; write-ups land in [Bugs](/bugs/) once the fixes ship."
+    v: "7 high-severity vulnerabilities reported across self-hosted AI infrastructure (SillyTavern, Xinference and BentoML), each with a tested proof of concept. One published ([GHSA-qh6h-wq93-533x](https://github.com/SillyTavern/SillyTavern/security/advisories/GHSA-qh6h-wq93-533x)), six in coordinated disclosure; write-ups land in [Bugs](/bugs/) as fixes ship."
   - k: Builds
     v: "[Tephra](https://github.com/tephrasec/tephra), an eBPF threat sensor for Kubernetes I attack with my own evasion harness. [Fulgurite](https://github.com/fulgurite-sec/fulgurite), a disassembler that admits when it's guessing. [logsift](https://github.com/Naved124/logsift), [sentinel-detections](https://github.com/Naved124/sentinel-detections) and [reconforge](https://github.com/Naved124/reconforge) for the jobs in between."
   - k: Practises
