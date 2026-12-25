@@ -1,7 +1,8 @@
 ---
 title: "Building fulgurite, part 8: shipping 0.1.0, and the DOI I almost minted for a test"
 series: fulgurite
-draft: true
+date: 2026-12-26T02:51:33+05:30
+draft: false
 tags:
   - reverse-engineering
   - rust
