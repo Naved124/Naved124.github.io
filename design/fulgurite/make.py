@@ -77,6 +77,18 @@ CARDS = {
         ("ok", "archived", "DOI on Zenodo"),
         ("warn", "macOS, Windows signing", "not yet"),
     ]),
+    9: ("When jump tables look<br>like 360 fake functions", [
+        ("ok", "64-bit PE probe, precision", "85.7% → 96.6%"),
+        ("ok", "32-bit PE probe, precision", "85.0% → 98.6%"),
+        ("ok", "no-unwind probe, precision", "54–57% → 100%"),
+        ("warn", "32-bit PE probe, recall", "80.95%, next"),
+    ]),
+    10: ("Stripped Go binaries carry<br>their own function list", [
+        ("ok", "stripped gofmt (Go 1.27)", "3,228 / 3,228"),
+        ("ok", "gofmt false functions", "191 → 0"),
+        ("ok", "Go 1.2 to 1.27+, 4 targets", "100% recall"),
+        ("warn", "obfuscated pclntab", "not covered"),
+    ]),
 }
 
 
@@ -244,6 +256,41 @@ DIAGRAMS = {
         ("arrow",),
         ("amb", "ZENODO", "archives every published release",
          't', 'DOI 10.5281/zenodo.25066194, permanent. Pre-releases count too.'),
+    ]),
+    9: ("tables", "Keeping internal jump targets<br>inside their function", [
+        ("amb", "WHY PRECISION DROPPED IN 0.1.0", "Lua & switch loops",
+         'm', 'PE .pdata        ignored by unwind_ranges  → 360 Lua labels\n'
+              'reloc pointers   scanned before main CFG   → disptab beat owner\n'
+              '32-bit x86       switch bound spilled      → reload lost bound'),
+        ("arrow",),
+        ("blue", "FOUR FIXES IN CFG RECOVERY", "PR #31",
+         'm', '<span class="c">✓</span> .pdata exception ranges block interior pointer promotion\n'
+              '<span class="c">✓</span> code pointers settle before relocated data arrays\n'
+              '<span class="c">✓</span> indexed dispatch tables verified against owning function\n'
+              '<span class="c">✓</span> frame-slot [rsp/rbp + disp] spills preserve switch bounds'),
+        ("arrow",),
+        ("green", "LOCAL PROBE: COMPUTED-GOTO VM + SPILLED SWITCH", "precision",
+         'm', 'mingw64 -O2     85.71% → <span class="c">96.55%</span>   (100.00% recall)\n'
+              'mingw32 -O2     85.00% → <span class="c">98.55%</span>   (<span class="wk">80.95%</span> recall)\n'
+              'gcc/clang -O2   54.17% / 56.52% → <span class="c">100.00%</span>  (no unwind)'),
+    ]),
+    10: ("pclntab", "Reading Go's runtime table,<br>and two traps inside Go code", [
+        ("blue", "FG-LOADER: GO 1.2 TO 1.27+ PCLNTAB", "ELF & PE, stripped or sectionless",
+         'm', 'magics    0xfffffffb · 0xfffffffa · 0xfffffff0 · 0xfffffff1\n'
+              'Go 1.26+  pcHeader.textStart is 0 → read runtime.moduledata\n'
+              'output    SeedKind::GoPclntab + names, 5 tested anomaly codes'),
+        ("arrow",),
+        ("amb", "WHY 37 FALSE FUNCTIONS REMAINED ON 386", "",
+         't', '36 were real CALL instructions — straight into the middle of '
+              '<code>runtime.duffzero</code> (Duff\'s device). The 37th was zero padding '
+              '(<code>00 00</code>) read as x86 <code>add [eax], al</code>.'
+              '<small>Calls strictly inside a Go pclntab range now stay xrefs, not new functions.</small>'),
+        ("arrow",),
+        ("green", "STRIPPED GO BINARIES, MEASURED AGAINST SYMBOLS", "recall · precision",
+         'm', 'gofmt (Go 1.27.5)   <span class="c">100.00%</span>   <span class="c">100.00%</span>   3,228 / 3,228 (191 → 0)\n'
+              'linux amd64 · 386   <span class="c">100.00%</span>   <span class="c">100.00%</span>   1,798 &amp; 1,824, 0 extra\n'
+              'linux arm64         <span class="c">100.00%</span>   <span class="c">100.00%</span>   1,759 / 1,759, 0 extra\n'
+              'windows amd64 PE    <span class="c">100.00%</span>    99.95%   1,888 / 1,888, 1 extra'),
     ]),
 }
 
