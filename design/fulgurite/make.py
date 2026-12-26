@@ -89,6 +89,12 @@ CARDS = {
         ("ok", "Go 1.2 to 1.27+, 4 targets", "100% recall"),
         ("warn", "obfuscated pclntab", "not covered"),
     ]),
+    11: ("The linker rewrote the first<br>instruction of my functions", [
+        ("ok", "gnulib probe, recall", "33.3% → 100%"),
+        ("ok", "gnulib probe, precision", "25.0% → 100%"),
+        ("ok", "zlib get_crc_table probe", "33.3% → 100%"),
+        ("warn", "full AArch64 rerun", "waits for 0.2.0"),
+    ]),
 }
 
 
@@ -291,6 +297,21 @@ DIAGRAMS = {
               'linux amd64 · 386   <span class="c">100.00%</span>   <span class="c">100.00%</span>   1,798 &amp; 1,824, 0 extra\n'
               'linux arm64         <span class="c">100.00%</span>   <span class="c">100.00%</span>   1,759 / 1,759, 0 extra\n'
               'windows amd64 PE    <span class="c">100.00%</span>    99.95%   1,888 / 1,888, 1 extra'),
+    ]),
+    11: ("relaxed", "When the linker edits<br>the first instruction", [
+        ("blue", "WHAT ld.lld DOES TO A FRAMELESS FUNCTION", "AArch64, within ±1 MiB",
+         'm', 'compiled   adrp x0, sym ; add x0, x0, :lo12:sym\n'
+              'linked     <span class="s">nop</span> ; adr x0, sym        <span class="d">← at func + 0</span>'),
+        ("arrow",),
+        ("amb", "WHY EVERY -O0 BINARY LOST THE SAME FUNCTIONS", "",
+         't', 'Fulgurite skipped leading <code>nop</code>s at an FDE start, so the function '
+              'was recorded at <code>+4</code>. That is one miss and one extra, and a '
+              'second <code>+4</code> copy appeared inside functions already called.'
+              '<small>Now an FDE whose start is already known is never shifted.</small>'),
+        ("arrow",),
+        ("green", "LOCAL AARCH64 PROBES (CLANG + LD.LLD)", "recall · precision",
+         'm', 'gnulib.c            <span class="wk">33.33%</span>  <span class="wk">25.00%</span>  →  <span class="c">100.00%</span>  <span class="c">100.00%</span>\n'
+              'zlib get_crc_table  <span class="wk">33.33%</span>  <span class="wk">33.33%</span>  →  <span class="c">100.00%</span>  <span class="c">100.00%</span>'),
     ]),
 }
 
