@@ -95,6 +95,12 @@ CARDS = {
         ("ok", "zlib get_crc_table probe", "33.3% → 100%"),
         ("warn", "full AArch64 rerun", "waits for 0.2.0"),
     ]),
+    12: ("All 28 false positives were<br>shrink-wrapped functions", [
+        ("ok", "clang-O2-nounwind recall", "87.7% → 92.7%"),
+        ("ok", "gcc-O2-nounwind recall", "89.6% → 93.4%"),
+        ("ok", "mingw32-O2 recall", "89.2% → 95.4%"),
+        ("ok", "cfg.sweep (35-binary slice)", "491 / 491"),
+    ]),
 }
 
 
@@ -312,6 +318,24 @@ DIAGRAMS = {
         ("green", "LOCAL AARCH64 PROBES (CLANG + LD.LLD)", "recall · precision",
          'm', 'gnulib.c            <span class="wk">33.33%</span>  <span class="wk">25.00%</span>  →  <span class="c">100.00%</span>  <span class="c">100.00%</span>\n'
               'zlib get_crc_table  <span class="wk">33.33%</span>  <span class="wk">33.33%</span>  →  <span class="c">100.00%</span>  <span class="c">100.00%</span>'),
+    ]),
+    12: ("sweep", "Recovering unwindless code<br>without chasing prologues", [
+        ("amb", "FIRST RUN: 28 FALSE POSITIVES", "463 / 491 (94.30%)",
+         't', 'Every single false positive was shrink-wrapped: an early-exit check '
+              '<code>if (!p) return 0;</code> placed before the prologue. The gap sweep '
+              'found <code>push rbp; mov rbp, rsp</code> after the padding.'
+              '<small>Backtracking forward branches turned 28/28 into true entries (30/30).</small>'),
+        ("arrow",),
+        ("blue", "GUARDS &amp; CALIBRATION", "feat/nounwind-recovery",
+         'm', '<span class="c">✓</span> CRT FDE trap     skip if ≥50% .eh_frame, not !empty\n'
+              '<span class="c">✓</span> tail calls       epilogue + 0–3 arg insns (0 FPs)\n'
+              '<span class="x">✗</span> push rax         dropped after measuring 8/9 (88.9%)'),
+        ("arrow",),
+        ("green", "LOCAL 35-BINARY SLICE (ZLIB, BZIP2, LUA, SQLITE)", "recall · sweep",
+         'm', 'clang-O2-nounwind   87.69% → <span class="c">92.70%</span>   136 / 136\n'
+              'gcc-O2-nounwind     89.56% → <span class="c">93.36%</span>   105 / 105\n'
+              'mingw32-O2          89.20% → <span class="c">95.43%</span>   250 / 250\n'
+              'gcc-O2 / clang-O2   unchanged           <span class="d">0 / 0 emitted</span>'),
     ]),
 }
 
