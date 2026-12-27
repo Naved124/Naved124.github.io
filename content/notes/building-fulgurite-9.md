@@ -1,7 +1,8 @@
 ---
 title: "Building fulgurite, part 9: when jump tables look like 360 fake functions"
 series: fulgurite
-draft: true
+date: 2026-12-27T10:13:21+05:30
+draft: false
 tags:
   - reverse-engineering
   - binary-analysis
