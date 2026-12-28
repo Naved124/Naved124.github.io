@@ -1,7 +1,8 @@
 ---
 title: "Building fulgurite, part 10: stripped Go binaries carry their own answer key"
 series: fulgurite
-draft: true
+date: 2026-12-28T10:16:11+05:30
+draft: false
 tags:
   - reverse-engineering
   - binary-analysis
