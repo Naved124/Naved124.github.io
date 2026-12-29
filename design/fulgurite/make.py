@@ -131,6 +131,12 @@ CARDS = {
         ("ok", "deep CFG chain", "20,000 blocks"),
         ("warn", "audit catches", "write_back, barriers"),
     ]),
+    18: ("Cross-checking stack frames against<br>.eh_frame and .pdata", [
+        ("ok", "workspace tests", "283 / 283 (50 suites)"),
+        ("ok", "stack & ABI targets", "ELF, PE, Go (x86/ARM64)"),
+        ("ok", "fg-store cache schema", "v2 (3 new fact kinds)"),
+        ("warn", "@fastcall_fn@12 pops", "4 B, not 12 B"),
+    ]),
 }
 
 
@@ -453,6 +459,23 @@ DIAGRAMS = {
          'm', '<span class="x">✗</span> cfg::Image::new per function   <span class="x">✗</span> cond tail-call exit writes\n'
               '<span class="x">✗</span> read_variable recursion (20k)  <span class="x">✗</span> malformed-CFG intersect panic\n'
               '<span class="x">✗</span> FinishPhi write_back clobber   <span class="x">✗</span> barrier restore dropped Write'),
+    ]),
+    18: ("stackabi", "Whole-SSA stack tracking,<br>CFA checks, and ABI lowering", [
+        ("blue", "PIPELINE (FEAT/M2-STACK-ABI)", "0 new deps · Inst ≤ 32 B",
+         'm', 'detect_convention → PerSite SSA + SsaRegTrace → lower_calls\n'
+              '→ whole-SSA StackVal + .eh_frame/.pdata CFA → prune_dead_ssa\n'
+              '→ CallingConv + StackFrame + StackSlot facts (fg-store v2)'),
+        ("arrow",),
+        ("green", "VERIFIED ACROSS ELF, PE &amp; GO", "283 / 283 tests (50 suites)",
+         'm', 'ELF x86_64/x86_32/AArch64  <span class="c">EhFrameCfi O(log F)</span>  DW_CFA_* eval\n'
+              'PE  x64 / x86-32 / ARM64   <span class="c">X64Unwind · Packed · .xdata opcodes</span>\n'
+              'Go  amd64 &amp; arm64          <span class="c">go-abi-internal</span>  via .gopclntab\n'
+              'CallData args/rets/sp_val  <span class="c">eval_function</span>  LIR = lowered SSA'),
+        ("arrow",),
+        ("amb", "CAUGHT BY TESTING &amp; AUDITS", "24 real fixes before merge",
+         'm', '<span class="x">✗</span> @fastcall_fn@12 pops 4 B, not 12  <span class="x">✗</span> pop ebp; ret vs ret imm16\n'
+              '<span class="x">✗</span> frameless ARM64 leaf sp=Bottom    <span class="x">✗</span> .eh_frame_hdr O(F²) miss\n'
+              '<span class="x">✗</span> coalesced ARM64 -funwind-tables   <span class="x">✗</span> paciasp fake entry Params'),
     ]),
 }
 
