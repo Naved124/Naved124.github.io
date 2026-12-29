@@ -107,6 +107,30 @@ CARDS = {
         ("ok", "regressions (36 configs)", "0"),
         ("warn", "clang-O2-nounwind recall", "79.9%"),
     ]),
+    14: ("Building an IR core with<br>zero new dependencies", [
+        ("ok", "new external deps", "0 (forbid unsafe)"),
+        ("ok", "Inst & Origin size", "≤ 32 B each (SoA)"),
+        ("ok", "fg-ir test suite", "3/3 + 13/13 pass"),
+        ("warn", "bugs caught pre-merge", "7, all fixed"),
+    ]),
+    15: ("Checking an x86 lifter<br>against real silicon", [
+        ("ok", "x86-64 ptrace checks", "8,348 (0 miss)"),
+        ("ok", "x86-32 ptrace checks", "16 (0.97 s total)"),
+        ("ok", "lift libFuzzer runs", "192,838 (0 crash)"),
+        ("warn", "silicon & audit catches", "FMA3 NaN, TF + 7"),
+    ]),
+    16: ("Testing an ARM64 lifter<br>on real Graviton4 silicon", [
+        ("ok", "Graviton4 ptrace", "5,728 (1.37 s)"),
+        ("ok", "local QEMU trampoline", "5,936 (0.65 s)"),
+        ("ok", "lift libFuzzer (60 s)", "60,045 (0 crash)"),
+        ("ok", "native ARM64 CI job", "ubuntu-24.04-arm"),
+    ]),
+    17: ("Braun et al. SSA and what<br>three audits caught", [
+        ("ok", "workspace tests", "266 / 266 (49 suites)"),
+        ("ok", "compiled fns verified", "224 / 224 (5 targets)"),
+        ("ok", "deep CFG chain", "20,000 blocks"),
+        ("warn", "audit catches", "write_back, barriers"),
+    ]),
 }
 
 
@@ -360,6 +384,75 @@ DIAGRAMS = {
         ("amb", "STILL BEHIND", "honest gaps left for M2+",
          'm', 'clang-O2-nounwind  <span class="wk">79.89% recall</span>     <span class="d">vs BN 95.36%, angr 97.76%</span>\n'
               'mingw32-O2         <span class="wk">81.75% precision</span>  <span class="d">vs BN 90.82%, Ghidra 99.63%</span>'),
+    ]),
+    14: ("ircore", "A compact, host-independent<br>IR core (PR #38)", [
+        ("blue", "FG-IR · LAYER 1 · ZERO NEW DEPS", "#![forbid(unsafe_code)]",
+         'm', 'arena.rs     SoA insts[] / origins[]  <span class="c">≤ 32 B each</span> (2 B PassIdx)\n'
+              'storage.rs   dense 0..N slots         <span class="c">O(1)</span> slot_table fast path\n'
+              'op.rs        integer, flags, IEEE FP  explicit NaN / Round / CvtMode\n'
+              'pass.rs      IrPass&lt;Ctx&gt;              layer-clean, zero-alloc log'),
+        ("arrow",),
+        ("green", "VERIFIER &amp; CONCRETE EVALUATOR", "3/3 unit · 13/13 integration",
+         'm', 'eval.rs      per-bit undef · 4 KiB PagedMemory · total 128-bit div\n'
+              'format.rs    canonical flat + human folding mode\n'
+              'verify.rs    SoA bounds, widths, terminators, tier/Phi rules'),
+        ("arrow",),
+        ("amb", "SEVEN BUGS CAUGHT BEFORE MERGE", "pre-merge audit",
+         'm', '<span class="x">✗</span> 128-bit min_signed panic     <span class="x">✗</span> human folded Read past Write\n'
+              '<span class="x">✗</span> dead-flag cross-block drop   <span class="x">✗</span> O(N) RegisterFile::slot_of\n'
+              '<span class="x">✗</span> O(blocks × insts) alloc      <span class="x">✗</span> stale state.vals &amp; verifier\n'
+              '<span class="x">✗</span> Load / Phi marked pure'),
+    ]),
+    15: ("x86oracle", "Checking x86-64 / x86-32<br>against real Intel silicon", [
+        ("blue", "FG-ARCH-X86 LIFTER (PR #39)", "zero-INFO hot path",
+         'm', 'dispatch     iced_x86::Mnemonic  →  <span class="c">no heap alloc</span> on fast path\n'
+              'coverage     int, flags, shifts, atomics, rep, BMI1/2, ADX, SSE, FMA3\n'
+              'fallbacks    upfront validation  →  strictly 1 Op::Intrinsic node'),
+        ("arrow",),
+        ("green", "PERSISTENT C PTRACE ORACLE", "0 unsafe in Rust · 0.97 s",
+         'm', 'x86-64 (features=0xff)   <span class="c">8,348 / 8,348</span>   0 mismatches\n'
+              'x86-32 (gcc -m32)        <span class="c">   16 /    16</span>   0 mismatches\n'
+              'libFuzzer lift target    <span class="c">192,838 runs</span>    0 crashes'),
+        ("arrow",),
+        ("amb", "WHAT HARDWARE, FUZZING &amp; AUDIT CAUGHT", "",
+         'm', 'FMA3 NaNs   <span class="s">132/213/231</span> port order, no sign flip on vfnmadd/vfnmsub\n'
+              'pushfq      TF bit masked 0 instead of Undef (<span class="wk">!0x0DD7 → !0x0CD7</span>)\n'
+              '66 ff d4    call sp in 32-bit emitted 16-bit indirect target\n'
+              'audit (7)   fallback leaks, vcmpss 8..31, cmpxchg/bsf, 0x67, FLAG_MASK'),
+    ]),
+    16: ("arm64oracle", "Verified on real Graviton4<br>silicon and local QEMU", [
+        ("blue", "FG-ARCH-ARM64 + OP::FROUND (PR #40)", "Inst ≤ 32 B",
+         'm', 'dispatch     bitfield decoder, zero alloc on fast path\n'
+              'coverage     int, bitfields, NZCV, PAC, pairs, LSE, scalar FP, float2fix\n'
+              'tables       64 regs, [u16; 64] slot_table, 3 calling conventions'),
+        ("arrow",),
+        ("green", "DUAL-MODE C ORACLE &amp; FUZZER", "0 mismatches",
+         'm', 'AWS Graviton4 (ptrace)      <span class="c">5,728 / 5,728</span>   1.37 s  <span class="d">0x800000000000003d</span>\n'
+              'local QEMU (trampoline)     <span class="c">5,936 / 5,936</span>   0.65 s  <span class="d">features=0x3f</span>\n'
+              'libFuzzer lift (60 s)       <span class="c">60,045 runs</span>     0 crashes\n'
+              'CI native job               <span class="s">ubuntu-24.04-arm</span>  (FG_ARM64_REQUIRE_PTRACE=1)'),
+        ("arrow",),
+        ("amb", "QUIRKS &amp; 4 AUDIT FIXES", "3 metadata items deferred → Step 4",
+         'm', '<span class="wk">!</span> QEMU 11.2.0 SME SVE_MAGIC breaks rt_sigreturn (-cpu max,sve=off,sme=off)\n'
+              '<span class="x">✗</span> lift_ldstpair whitelist (STGP/LSUI)   <span class="x">✗</span> RET Xn (rn ≠ 30)\n'
+              '<span class="x">✗</span> ldapstl width bit (w&gt;&gt;30 == 3)        <span class="x">✗</span> PACIASP/PACIBSP sp arg'),
+    ]),
+    17: ("ssa", "Single-arena lifting and<br>iterative Braun et al. SSA", [
+        ("blue", "PIPELINE (PR #41 · FEAT/M2-SSA-LIFT)", "0 new deps · Inst ≤ 32 B",
+         'm', 'ExecImage → Arch::lift_block → micro-block flatten → Op::Switch\n'
+              '→ iterative Braun SSA + Tarjan SCC §3.2 → compact → verify_ssa\n'
+              'policies: CallEffect &amp; ExitLiveOut (Conservative now, Abi ready)'),
+        ("arrow",),
+        ("green", "224 / 224 COMPILED FUNCTIONS VERIFIED", "24 SCC phis removed",
+         'm', 'x86_64-O0   17 fns ·  37 phis · 7 SCC   <span class="c">bit-exact LIR = SSA</span>\n'
+              'x86_64-O2   18 fns ·  41 phis · 6 SCC   <span class="c">bit-exact LIR = SSA</span>\n'
+              'aarch64-O2  21 fns ·  23 phis · 0 SCC   <span class="c">bit-exact LIR = SSA</span>\n'
+              'pe64 / pe32 85 &amp; 83 fns · 1,316 phis · 11 SCC · 266/266 tests'),
+        ("arrow",),
+        ("amb", "CAUGHT BY THREE PRE-MERGE AUDITS", "",
+         'm', '<span class="x">✗</span> cfg::Image::new per function   <span class="x">✗</span> cond tail-call exit writes\n'
+              '<span class="x">✗</span> read_variable recursion (20k)  <span class="x">✗</span> malformed-CFG intersect panic\n'
+              '<span class="x">✗</span> FinishPhi write_back clobber   <span class="x">✗</span> barrier restore dropped Write'),
     ]),
 }
 
