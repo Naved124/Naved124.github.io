@@ -101,6 +101,12 @@ CARDS = {
         ("ok", "mingw32-O2 recall", "89.2% → 95.4%"),
         ("ok", "cfg.sweep (35-binary slice)", "491 / 491"),
     ]),
+    13: ("v0.2.0: 99.46% recall and<br>99.79% precision across 4,154 binaries", [
+        ("ok", "overall recall (4,154)", "98.2% → 99.5% (#1)"),
+        ("ok", "overall precision", "99.1% → 99.8% (#1)"),
+        ("ok", "regressions (36 configs)", "0"),
+        ("warn", "clang-O2-nounwind recall", "79.9%"),
+    ]),
 }
 
 
@@ -336,6 +342,24 @@ DIAGRAMS = {
               'gcc-O2-nounwind     89.56% → <span class="c">93.36%</span>   105 / 105\n'
               'mingw32-O2          89.20% → <span class="c">95.43%</span>   250 / 250\n'
               'gcc-O2 / clang-O2   unchanged           <span class="d">0 / 0 emitted</span>'),
+    ]),
+    13: ("benchmark", "v0.2.0: 4,154 stripped binaries,<br>five tools, zero regressions", [
+        ("blue", "ALL 4,154 BINARIES (1,219,006 FUNCTIONS)", "recall · precision",
+         'm', 'fulgurite     <span class="c">99.46%</span>   <span class="c">99.79%</span>   <span class="d">0 errors</span>\n'
+              'binary ninja  97.70%   91.90%   <span class="d">0 errors</span>\n'
+              'angr          98.52%   72.30%   <span class="wk">2 errors</span>\n'
+              'ghidra        63.47%   98.09%   <span class="d">0 errors</span>\n'
+              'rizin         57.17%   97.18%   <span class="d">0 errors</span>'),
+        ("gap",),
+        ("green", "WHAT THE FOUR PRS MOVED (v0.1.0 → v0.2.0)", "recall · precision",
+         'm', 'go-arm64           90.91% → <span class="c">100.00%</span>   80.98% → <span class="c">100.00%</span>\n'
+              'aarch64-clang-O2   97.06% → <span class="c">100.00%</span>   95.80% → <span class="c">100.00%</span>\n'
+              'gcc-O2-nounwind    72.14% → <span class="c"> 98.60%</span>   99.05% → <span class="c"> 99.88%</span>\n'
+              'mingw64-O2         99.70% → <span class="c"> 99.91%</span>   94.19% → <span class="c"> 98.98%</span>'),
+        ("gap",),
+        ("amb", "STILL BEHIND", "honest gaps left for M2+",
+         'm', 'clang-O2-nounwind  <span class="wk">79.89% recall</span>     <span class="d">vs BN 95.36%, angr 97.76%</span>\n'
+              'mingw32-O2         <span class="wk">81.75% precision</span>  <span class="d">vs BN 90.82%, Ghidra 99.63%</span>'),
     ]),
 }
 
