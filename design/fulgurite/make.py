@@ -137,6 +137,18 @@ CARDS = {
         ("ok", "fg-store cache schema", "v2 (3 new fact kinds)"),
         ("warn", "@fastcall_fn@12 pops", "4 B, not 12 B"),
     ]),
+    19: ("9,288 concrete LIR-vs-MIR runs<br>(and why NaN polarity matters)", [
+        ("ok", "concrete LIR = MIR", "9,288 / 9,288 (0 diff)"),
+        ("ok", "-O0 IR reduction", "-84.5% to -86.6%"),
+        ("ok", "-O2 IR reduction", "-62.0% to -78.3%"),
+        ("ok", "workspace tests", "292 / 292 (51 suites)"),
+    ]),
+    20: ("Milestone M2 complete: fulg ir,<br>3.2M insns lifted, and a DCE bug", [
+        ("ok", "multi-arch IR stress", "31,114 fns · 99.51% exact"),
+        ("ok", "Graviton4 ptrace", "5,728 / 5,728 (1.36 s)"),
+        ("ok", "60 s fuzz (lift + ir)", "67,796 + 644 (0 crash)"),
+        ("ok", "M1 v0.2.0 CFG diff", "0 lines changed"),
+    ]),
 }
 
 
@@ -476,6 +488,41 @@ DIAGRAMS = {
          'm', '<span class="x">✗</span> @fastcall_fn@12 pops 4 B, not 12  <span class="x">✗</span> pop ebp; ret vs ret imm16\n'
               '<span class="x">✗</span> frameless ARM64 leaf sp=Bottom    <span class="x">✗</span> .eh_frame_hdr O(F²) miss\n'
               '<span class="x">✗</span> coalesced ARM64 -funwind-tables   <span class="x">✗</span> paciasp fake entry Params'),
+    ]),
+    19: ("mirsccp", "MIR stack promotion, flag folding,<br>SCCP, and concrete equivalence", [
+        ("blue", "MIR PIPELINE (PR #44 · FEAT/M2-MIR-SCCP)", "0 new deps · eval_pure_op",
+         'm', 'mir.stack_promote (Braun + Tarjan) → 2× (mir.flag_fold → mir.sccp)\n'
+              '→ mir.dce + compact  (plus --tier mir --no-ssa &amp; ExplainLog)\n'
+              'RodataImage folds non-relocated R &amp;&amp; !W loads (16 B reloc guard)'),
+        ("arrow",),
+        ("green", "9,288 CONCRETE LIR = MIR EXECUTIONS", "43 fns × 216 inputs · 0 diff",
+         'm', 'x86_64-O0   2,530 → 393 insts  <span class="c">-84.5%</span>  40 slots · 237 folds\n'
+              'x86_64-O2   1,145 → 320 insts  <span class="c">-72.1%</span>   1 slot  ·  55 folds\n'
+              'aarch64-O2    600 → 228 insts  <span class="c">-62.0%</span>   1 slot  ·  62 folds\n'
+              'pe64-O0/O2  -86.6% / -73.8%  ·  x86_32-O2 <span class="c">-78.3%</span> · 292/292 tests'),
+        ("arrow",),
+        ("amb", "REAL EDGE CASES THAT MATTERED", "",
+         'm', '<span class="s">ARM64</span> SUBS/CMP = AddWithCarry(a, ~b, 1), not Op::Sub\n'
+              '<span class="wk">NaN</span>   x86 ja/jae → FCmp(Gt/Ge); jb (uno|lt) NEVER → FCmp(Lt)\n'
+              '<span class="s">SSE</span>   unwrap Trunc(Concat(_, lo)) before SCCP avoids lane poison\n'
+              '<span class="wk">SSA</span>   move folded Op::Phi consts after remaining block-head phis'),
+    ]),
+    20: ("m2exit", "Milestone M2 complete: fulg ir,<br>invariant fuzzing &amp; silicon checks", [
+        ("blue", "FG-SERVICE::IR + FULG IR (STEP 7)", "O(1) peak IR RAM · OnceLock CFG",
+         'm', 'fulg ir &lt;FILE&gt; [&lt;WHAT&gt; | --all] [--tier mir|lir] [--ssa|--no-ssa]\n'
+              '  [--fold] [--origins] [--explain] [--stack] [--json] (v1 schema)\n'
+              'PLT/Go + 1-hop callee summaries · &lt;symbol&gt; calls · AmbiguousName'),
+        ("arrow",),
+        ("green", "M2 EXIT VERIFICATION", "0 lines changed in M1 v0.2.0 CFG",
+         'm', '33-bin IR stress   <span class="c">31,114 fns · 3,236,600 insns</span>  <span class="c">99.51% exact</span> (75.6 s)\n'
+              'Graviton4 ptrace   <span class="c"> 5,728 / 5,728</span> (1.36 s) · QEMU <span class="c">5,936</span> · x86 OK\n'
+              '60 s libFuzzer     <span class="c">67,796 lift</span> + <span class="c">644 ir_pipeline</span> (0 crashes)\n'
+              'workspace CI       <span class="c">297 / 297</span> (+5 regressions) · MSRV 1.88 · 0 deps'),
+        ("arrow",),
+        ("amb", "CAUGHT BY JSON, FUZZING &amp; AUDIT", "fixed before merge",
+         'm', '<span class="x">✗</span> fuzzer #320: mir.dce dropped pure Op::Intrinsic, stranding Write\n'
+              '<span class="x">✗</span> serde internal-tag fail on Storage/VaSpan/JumpTarget/CallTarget\n'
+              '<span class="x">✗</span> 6 audit fixes: stripped names, post-SCCP block_sp, ANSI sanitize'),
     ]),
 }
 
