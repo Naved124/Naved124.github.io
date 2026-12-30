@@ -1,7 +1,8 @@
 ---
 title: "Building fulgurite, part 11: the linker rewrote my function's first instruction"
 series: fulgurite
-draft: true
+date: 2026-12-30T10:23:05+05:30
+draft: false
 tags:
   - reverse-engineering
   - binary-analysis
