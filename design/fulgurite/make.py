@@ -149,6 +149,18 @@ CARDS = {
         ("ok", "60 s fuzz (lift + ir)", "67,796 + 644 (0 crash)"),
         ("ok", "M1 v0.2.0 CFG diff", "0 lines changed"),
     ]),
+    21: ("Building a native Rust + QML GUI<br>foundation (zero Electron, zero C++)", [
+        ("ok", "new external deps", "0 (forbid unsafe)"),
+        ("ok", "large CFG stress", "1,200 blks · 3 modes"),
+        ("ok", "new unit + int tests", "12 + 2 + 15 + 3 pass"),
+        ("ok", "workspace + MSRV", "10 crates · Rust 1.88"),
+    ]),
+    22: ("24 built-in themes and a zero-dep<br>VS Code .vsix importer in Rust", [
+        ("ok", "built-in palettes", "24 (18 dark · 6 light)"),
+        ("ok", "new external deps", "0 (forbid unsafe)"),
+        ("ok", "fg-theme tests", "12 unit + 7 int (0.00 s)"),
+        ("ok", "workspace + MSRV", "11 crates · Rust 1.88"),
+    ]),
 }
 
 
@@ -523,6 +535,40 @@ DIAGRAMS = {
          'm', '<span class="x">✗</span> fuzzer #320: mir.dce dropped pure Op::Intrinsic, stranding Write\n'
               '<span class="x">✗</span> serde internal-tag fail on Storage/VaSpan/JumpTarget/CallTarget\n'
               '<span class="x">✗</span> 6 audit fixes: stripped names, post-SCCP block_sp, ANSI sanitize'),
+    ]),
+    21: ("guifoundation", "GUI v1 Step 1: MVCC Session,<br>3-mode CFG layout &amp; user edits", [
+        ("blue", "NATIVE STACK (RUST + QML · CXX-QT 0.10)", "0 Electron · 0 C++ glue",
+         'm', 'gui/ (standalone Qt Quick 6.12) → fg-service (MVCC Send + Sync)\n'
+              '  Arc&lt;(FactStore, Cfg)&gt; + cached Arc&lt;Xrefs&gt; + lazy Sha256\n'
+              '  virtualized disasm_window · loader-truth hex_slice (.bss aware)'),
+        ("arrow",),
+        ("green", "3-MODE SUGIYAMA CFG &amp; PERSISTENCE", "0 new deps · forbid(unsafe)",
+         'm', 'graph_layout.rs  <span class="c">Auto Neighborhood</span> (&gt;1k blks) · <span class="c">Fast</span> · <span class="c">Full + Cancel</span>\n'
+              'cfg::project     <span class="c">1-pass rebuild</span> after cache load or Status::Rejected\n'
+              'strings.rs       <span class="c">ASCII + UTF-16LE/BE</span> over mapped segments + xrefs\n'
+              'user_layer.rs    <span class="c">atomic VA-sorted JSONL</span> + SQLite (~/.local/share)'),
+        ("arrow",),
+        ("amb", "VERIFIED &amp; CAUGHT BEFORE MERGE", "merged to main (3a24bc9)",
+         'm', '<span class="c">✓</span> 1,200-block stress test · fg-core 12/12 · fg-analysis 15/15\n'
+              '<span class="c">✓</span> fg-store 2/2 · gui_foundation 3/3 · 10 crates · MSRV 1.88\n'
+              '<span class="x">✗</span> cfg::recover Inserted::Unchanged guard stops MAX_ROUNDS spin'),
+    ]),
+    22: ("themes", "Layer 0 fg-theme: 24 palettes,<br>pure-Rust .vsix &amp; WCAG guard", [
+        ("blue", "FG-THEME (LAYER 0 · FEAT/GUI-THEMES)", "0 new deps · forbid(unsafe)",
+         'm', '24 built-ins (18 dark, 6 light) · 37 semantic RE syntax/UI tokens\n'
+              'Color: to_css_hex (#rrggbbaa) + to_qt_hex (#aarrggbb for QML)\n'
+              'HTTPS transport stays in gui/ (Step 3) → CLI &amp; MSRV stay lean'),
+        ("arrow",),
+        ("green", "PURE-RUST .VSIX + JSONC + WCAG 2.1", "12 unit + 7 int (0.00 s)",
+         'm', 'zip.rs      <span class="c">Stored + Fixed/Dynamic Inflate</span> · bit-3 descriptors · CRC-32\n'
+              'caps        <span class="c">32 MiB</span> zip · <span class="c">1024</span> files · <span class="c">4 MiB</span>/entry · <span class="c">16 MiB</span> total\n'
+              'vscode.rs   <span class="c">string-safe JSONC</span> · include cycle/depth-8 · TextMate map\n'
+              'contrast.rs <span class="c">WCAG 2.1 (0.04045)</span> · HSL lightness repair (&gt;= 4.5:1)'),
+        ("arrow",),
+        ("amb", "SECURITY &amp; STORAGE GUARANTEES", "11 crates · MSRV 1.88",
+         'm', '<span class="c">✓</span> 34 B → 16 KiB RLE zip bomb aborted cleanly at output cap\n'
+              '<span class="c">✓</span> Open VSX allowlist blocks http://, file://, @ userinfo, IPs\n'
+              '<span class="c">✓</span> atomic XDG ThemeRegistry (~/.local/share/fulgurite/themes)'),
     ]),
 }
 
