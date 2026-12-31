@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:G;src:url(../../static/fonts/geist/geist-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:G;src:url(../../static/fonts/geist/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../../static/fonts/geist/geist-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:GM;src:url(../../static/fonts/geist/geist-mono-latin-400-normal.woff2)}
+
+html,body{margin:0;width:1200px;height:1200px;background:#0b1120;overflow:hidden}
+.w{padding:80px;font-family:G;color:#e8ecf3}
+.eb{color:#38bdf8;font-weight:600;font-size:26px;letter-spacing:2px}
+h1{margin:10px 0 48px;font-size:50px;font-weight:600;line-height:1.15;letter-spacing:-.5px}
+.b{border:2px solid #2a3448;background:#111a2e;border-radius:16px;padding:28px 36px}
+.l{font-weight:600;font-size:22px;letter-spacing:1.5px;color:#9aa6bb;display:flex;justify-content:space-between;gap:24px}
+.l small{font-weight:400;letter-spacing:0;font-size:20px;color:#7d889c;text-align:right}
+.m{font-family:GM;font-size:22px;margin-top:16px;line-height:1.75;white-space:pre}
+.t{font-size:25px;margin-top:14px;line-height:1.4}.t small{display:block;font-size:20px;margin-top:6px;opacity:.85}
+.arrow{height:50px;display:flex;justify-content:center;align-items:center;color:#8a96ab;font-size:30px}
+.gap{height:22px}
+.blue{border-color:#0ea5e9;background:#0f2a3a}.blue .l{color:#7dd3fc}
+.green{border-color:#34d399;background:#0f2f23}.green .l{color:#6ee7b7}
+.amb{border-color:#f59e0b;background:#2a1f0b}.amb .l{color:#fbbf24}.amb small{color:#fcd34d}
+.c{color:#4ade80}.s{color:#7dd3fc}.wk{color:#fbbf24}.d{color:#7d889c}.x{color:#f87171}
+
+code{font-family:GM;font-size:.92em}</style></head><body><div class="w">
+<div class="eb">FULGURITE · PART 24</div><h1>v0.3.0: 5 desktop targets,<br>$0 diagnostics &amp; link.exe</h1><div class="b blue"><div class="l">20 SIGNED ASSETS ACROSS 5 TARGETS (17m17s)<small>DOI 10.5281/zenodo.25819177</small></div><div class="m">Linux x86-64 &amp; ARM64   <span class="c">.deb</span> · <span class="c">.rpm (dnf)</span> · <span class="c">.tar.gz</span> (Qt 6.8.3)
+macOS ARM64 &amp; Intel    <span class="c">.tar.gz</span> (.app) · Windows x64 <span class="c">.zip</span>
+Policy: GUI public (fulgurite) · CLI moved to private licensed repo</div></div><div class="arrow">↓</div><div class="b green"><div class="l">$0/MO ZERO-PII CONFIDENCE DIAGNOSTICS<small>stats.navedkhan.dev/report</small></div><div class="m">Payload    binary_sha256 + confidence/pass histograms + Reject/Rename
+Privacy    0 machine/OS/IP/path/symbol/string PII · coarse YYYY-MM-DD
+Pipeline   CF Worker + D1 Free → 02:00 UTC NDJSON → private repo</div></div><div class="arrow">↓</div><div class="b amb"><div class="l">TWO CATCHES BEFORE TAGGING<small>workflow_dispatch dry run</small></div><div class="m"><span class="x">✗</span> windows-2025 bash put Git /usr/bin/link ahead of MSVC link.exe
+  <span class="c">→</span> fixed with shell: pwsh + fail-fast: false (5/5 green)
+<span class="x">✗</span> CF D1 rejected @param (Error 1101) → positional ?1..?15 fixed it</div></div></div></body></html>

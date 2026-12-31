@@ -161,6 +161,24 @@ CARDS = {
         ("ok", "fg-theme tests", "12 unit + 7 int (0.00 s)"),
         ("ok", "workspace + MSRV", "11 crates · Rust 1.88"),
     ]),
+    23: ("A native Rust + QML<br>RE workbench (zero Electron)", [
+        ("ok", "hand-written C++", "0 (cxx-qt + Qt Quick 6)"),
+        ("ok", "GUI tests & qmllint", "23/23 · 22 QML clean"),
+        ("ok", "core crates", "11 · forbid(unsafe)"),
+        ("warn", "real-binary catches", "CFG drift + QT_ROOT_DIR"),
+    ]),
+    24: ("Shipping v0.3.0: Qt 6.8 bundles,<br>$0 diagnostics &amp; link.exe", [
+        ("ok", "release assets", "20 signed (5 targets)"),
+        ("ok", "Zenodo DOI", "10.5281/zenodo.25819177"),
+        ("ok", "diagnostics backend", "$0/mo (CF Worker + D1)"),
+        ("warn", "Windows dry-run", "Git Bash hijacked link"),
+    ]),
+    25: ("Driving my GUI with xdotool<br>across 10 real binaries", [
+        ("ok", "10 binaries (→ 21.9 MB)", "0 crash · 0.0% idle CPU"),
+        ("ok", "Settings font RSS", "+333 MB → +6.8 MB"),
+        ("ok", "warm cache speedup", "bash 1.75× · git 2.26×"),
+        ("ok", "GUI tests & stderr", "32/32 · 0 stderr lines"),
+    ]),
 }
 
 
@@ -569,6 +587,52 @@ DIAGRAMS = {
          'm', '<span class="c">✓</span> 34 B → 16 KiB RLE zip bomb aborted cleanly at output cap\n'
               '<span class="c">✓</span> Open VSX allowlist blocks http://, file://, @ userinfo, IPs\n'
               '<span class="c">✓</span> atomic XDG ThemeRegistry (~/.local/share/fulgurite/themes)'),
+    ]),
+    23: ("workbench", "Native Rust + QML workbench<br>(GUI Steps 3–6, PRs #48–#52)", [
+        ("blue", "4-ZONE WORKBENCH (CXX-QT 0.10 · QT QUICK 6)", "0 C++ files · 0 Electron",
+         'm', 'Functions  Disasm (Intel/AT&amp;T) ↔ LIR/MIR (SSA/Fold) ↔ 1 KiB Hex\n'
+              'Xrefs      O(log N + K) IN/OUT · Facts &amp; Evidence + Stack Frame\n'
+              'Live edits Rename (N) · Comment (;) · sticky Reject · SQLite/JSONL'),
+        ("arrow",),
+        ("green", "GPU CFG GRAPH + OVERVIEW &amp; KEYBINDS", "23/23 tests · 22 QML clean",
+         'm', 'CFG Graph  <span class="c">Shape.CurveRenderer</span> · 5 PathSvg layers · GraphWorker\n'
+              '&gt;1k blocks <span class="c">Neighborhood</span> · <span class="c">Fast</span> · cancellable <span class="c">Full</span> + minimap\n'
+              'Overview   Checksec + 1-click Hex offsets · RWX · Strings/Symbols\n'
+              'Presets    Fulgurite · IDA-like · Binja-like · Ghidra-like'),
+        ("arrow",),
+        ("amb", "REAL CATCHES FIXED BEFORE MERGE", "Linux Qt6 6.8.3 CI green",
+         'm', '<span class="x">✗</span> 828-blk addr2line CFG drifted right → O(k) cluster centering\n'
+              '<span class="x">✗</span> CI /bin/qmllint missing → install-qt-action uses QT_ROOT_DIR'),
+    ]),
+    24: ("v030", "v0.3.0: 5 desktop targets,<br>$0 diagnostics &amp; link.exe", [
+        ("blue", "20 SIGNED ASSETS ACROSS 5 TARGETS (17m17s)", "DOI 10.5281/zenodo.25819177",
+         'm', 'Linux x86-64 &amp; ARM64   <span class="c">.deb</span> · <span class="c">.rpm (dnf)</span> · <span class="c">.tar.gz</span> (Qt 6.8.3)\n'
+              'macOS ARM64 &amp; Intel    <span class="c">.tar.gz</span> (.app) · Windows x64 <span class="c">.zip</span>\n'
+              'Policy: GUI public (fulgurite) · CLI moved to private licensed repo'),
+        ("arrow",),
+        ("green", "$0/MO ZERO-PII CONFIDENCE DIAGNOSTICS", "stats.navedkhan.dev/report",
+         'm', 'Payload    binary_sha256 + confidence/pass histograms + Reject/Rename\n'
+              'Privacy    0 machine/OS/IP/path/symbol/string PII · coarse YYYY-MM-DD\n'
+              'Pipeline   CF Worker + D1 Free → 02:00 UTC NDJSON → private repo'),
+        ("arrow",),
+        ("amb", "TWO CATCHES BEFORE TAGGING", "workflow_dispatch dry run",
+         'm', '<span class="x">✗</span> windows-2025 bash put Git /usr/bin/link ahead of MSVC link.exe\n'
+              '  <span class="c">→</span> fixed with shell: pwsh + fail-fast: false (5/5 green)\n'
+              '<span class="x">✗</span> CF D1 rejected @param (Error 1101) → positional ?1..?15 fixed it'),
+    ]),
+    25: ("guibench", "10-binary xdotool benchmark<br>&amp; 5 Qt Quick 6 fixes (v0.3.1)", [
+        ("blue", "XVFB + XDOTOOL BENCHMARK (10 REAL BINARIES)", "0 crash · 0.0% idle CPU",
+         'm', 'a64.elf (0.9 KB)        4.21 s   297.9 MB   Graph 403 ms\n'
+              'bash (1.17 MB, 1,796)   7.14 s → <span class="c">4.09 s warm (1.75×)</span>  477.9 MB\n'
+              'Go PE64 (3.67 MB)       <span class="c">3.94 s</span>   379.3 MB   3,373 Go fns\n'
+              'git (4.91 MB, 5,367)   16.41 s → <span class="c">7.27 s warm (2.26×)</span>  440.1 MB\n'
+              'fulgurite (21.93 MB)   37.87 s   826.7 MB   Graph 604 ms'),
+        ("arrow",),
+        ("green", "5 REAL BUGS CAUGHT &amp; FIXED FOR v0.3.1", "32/32 tests · 0 stderr",
+         'm', 'Settings font RSS   <span class="wk">+333 MB</span> → <span class="c">+6.8 MB</span>  (fc-list :mono + lazy)\n'
+              'CFG wheel zoom      <span class="wk">0 px</span> → <span class="c">25,948 px</span>   (WheelHandler mask)\n'
+              'Zoomed IR overlap   <span class="c">clip: true</span> + Layout.minimumWidth: 0\n'
+              'TopBar / Linux UI   Settings visible · no dup title · 0 warnings'),
     ]),
 }
 
